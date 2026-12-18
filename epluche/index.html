@@ -219,17 +219,18 @@ body:not(.unlocked) .back{display:none}
    =================================================================== */
 .back{background:var(--nuit);color:var(--os);font-family:var(--mono)}
 #enfer{position:relative;height:960vh}
-.film{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--nuit)}
+.film{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--nuit)}
+.screen{position:relative;transition:background-color .6s}
 .film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.film .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.92) 0%,rgba(10,9,8,0) 42%),linear-gradient(to bottom,rgba(10,9,8,.7) 0%,rgba(10,9,8,0) 22%);pointer-events:none}
-.film .tl,.film .tr{position:absolute;top:32px;font:500 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase}
-.film .tl{left:var(--pad);color:var(--sangc)}
-.film .tr{right:var(--pad);color:var(--osd);font-variant-numeric:tabular-nums}
-.film .cap2{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(32px,6vh,64px);max-width:62ch}
-.film .cap2 .k{font:500 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sangc)}
-.film .cap2 p{margin-top:16px;font:400 clamp(17px,1.6vw,22px)/1.55 var(--mono);color:var(--os);transition:opacity .45s var(--ease)}
+.band{position:relative;padding:20px var(--pad) clamp(24px,4vh,40px);border-top:1px solid var(--line);min-height:clamp(150px,22vh,210px)}
+.band .meta{display:flex;justify-content:space-between;font:500 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.band .meta span:first-child{color:var(--sangc)}
+.band .meta span:last-child{color:var(--osd);font-variant-numeric:tabular-nums}
+.film .cap2{margin-top:16px;max-width:72ch}
+.film .cap2 .k{font:500 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--osd)}
+.film .cap2 p{margin-top:10px;font:400 clamp(16px,1.5vw,21px)/1.55 var(--mono);color:var(--os);transition:opacity .45s var(--ease)}
 .film .cap2 p.fade{opacity:0}
-.film .prog{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--f,0)*100%);background:var(--sangc)}
+.film .prog{position:absolute;left:0;top:-1px;height:2px;width:calc(var(--f,0)*100%);background:var(--sangc)}
 .ref{font:500 10px/1 var(--mono);vertical-align:super;margin-left:2px;color:var(--osd);border-bottom:1px solid currentColor}
 .ref:hover{color:var(--os)}
 
@@ -430,12 +431,12 @@ body:not(.unlocked) .back{display:none}
 <div class="back" id="arriere">
 <section id="enfer" aria-label="Ce que vous avez commandé">
   <div class="film">
-    <canvas id="film" aria-hidden="true"></canvas>
-    <div class="grad"></div>
-    <div class="tl">Les coulisses</div>
-    <div class="tr" id="fno">01 / 50</div>
-    <div class="cap2"><div class="k" id="capK"></div><p id="capT"></p></div>
-    <div class="prog"></div>
+    <div class="screen" id="screen"><canvas id="film" aria-hidden="true"></canvas></div>
+    <div class="band">
+      <div class="prog"></div>
+      <div class="meta"><span>Les coulisses</span><span id="fno">001 / 050</span></div>
+      <div class="cap2"><div class="k" id="capK"></div><p id="capT"></p></div>
+    </div>
   </div>
 </section>
 
@@ -532,6 +533,8 @@ body:not(.unlocked) .back{display:none}
       <li id="s9">Assemblée nationale, question écrite n°&#8239;29320 (XIVe législature)&#8239;: <a href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE29320.pdf" target="_blank" rel="noopener noreferrer">sur le minerai de viande</a>.</li>
       <li id="s10">Office québécois de la langue française&#8239;: <a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17028891/cinquieme-quartier" target="_blank" rel="noopener noreferrer">définition de «&#8239;cinquième quartier&#8239;»</a>.</li>
       <li id="s11">Ministère de l’Agriculture, instruction technique 2016-238&#8239;: <a href="https://info.agriculture.gouv.fr/boagri/instruction-2016-238/telechargement" target="_blank" rel="noopener noreferrer">habillage et éviscération des carcasses</a>.</li>
+      <li id="s12">Ministère de l’Agriculture, fiche conditionnalité 2022&#8239;: <a href="https://www.telepac.agriculture.gouv.fr/telepac/pdf/conditionnalite/2022/technique/Conditionnalite-2022_fiche-technique_sante-animaux-4_identification.pdf" target="_blank" rel="noopener noreferrer">identification des bovins</a>.</li>
+      <li id="s13">Réussir&#8239;: <a href="https://www.reussir.fr/lait/en-reproduction-des-vaches-laitieres-il-faut-cibler-ses-efforts-sur-le-taux-dinsemination" target="_blank" rel="noopener noreferrer">«&#8239;En reproduction des vaches laitières, il faut cibler ses efforts sur le taux d’insémination&#8239;»</a>.</li>
     </ol>
     <div class="cred">
       <p>Chuchote™ est une marque fictive. Ce site ne contient aucune image ni vidéo d’abattage. Sources consultées le 18/12/2026.</p>
@@ -551,21 +554,24 @@ body:not(.unlocked) .back{display:none}
    ================================================================== */
 const FRAMES={n:50,                    // nombre d'images : c'est le seul chiffre à changer
   src:i=>`frames/vache-${String(i).padStart(3,"0")}.jpg`,
-  flash:[.52,.98],                     // part de la séquence qui surgit pendant la commande (carcasse entière → 0 %)
+  flash:[.714,.98],                    // part de la séquence qui surgit pendant la commande (début du dépeçage → vide)
   vh:18};                              // hauteur de défilement par image, en % d'écran
 /* Légendes : de « a » à « b », en part de la séquence (0 = première image, 1 = dernière) */
 const CAPTIONS=[
-  {a:0,b:.12,k:"Naissance",t:"Elle naît dans un élevage laitier. Née mâle, elle serait partie vers l’âge de deux semaines.",r:[4]},
-  {a:.12,b:.28,k:"Production",t:"Elle produit du lait. Quand la production baisse, la filière dit qu’elle est « réformée ».",r:[4,5]},
-  {a:.28,b:.44,k:"Son âge",t:"5 ans et 11 mois, en moyenne. Elle pouvait vivre jusqu’à 20 ans.",r:[2,3]},
-  {a:.44,b:.54,k:"L’abattoir",t:"En France, un bovin est abattu toutes les 8 secondes environ.",r:[1]},
-  {a:.54,b:.66,k:"L’habillage",t:"On retire la peau, puis les viscères. Cuir et tripes : des « éléments fondamentaux pour la rentabilité ».",r:[11,8]},
-  {a:.66,b:.80,k:"La découpe",t:"Environ 250 kg de viande nette pour 670 kg d’animal. Les chutes s’appellent du minerai.",r:[6,9]},
-  {a:.80,b:.96,k:"Le reste",t:"Le cinquième quartier. Dans les études de la filière : sous-produits, rebut, refus.",r:[10,7]},
-  {a:.96,b:.985,k:"0 %",t:"Tout a été valorisé.",r:[]},
-  {a:.985,b:1.01,k:"Commande suivante",t:"La suivante est déjà née.",r:[]}];
+  {a:0,b:.09,k:"Naissance",t:"Elle naît dans un élevage laitier. Née mâle, elle serait partie vers l’âge de deux semaines.",r:[4]},
+  {a:.09,b:.19,k:"Identification",t:"Deux boucles, une à chaque oreille, au plus tard 20 jours après sa naissance. Un numéro pour la vie.",r:[12]},
+  {a:.19,b:.32,k:"Gestation",t:"Pour produire du lait, une vache doit avoir eu un veau. Neuf mois de gestation.",r:[4]},
+  {a:.32,b:.45,k:"Séparation",t:"Le veau est rapidement séparé de sa mère. Elle est de nouveau inséminée dès 50 à 60 jours après le vêlage.",r:[4,13]},
+  {a:.45,b:.60,k:"Réforme",t:"Quand le lait baisse, la filière dit qu’elle est « réformée ». Elle a 5 ans et 11 mois, en moyenne. Elle pouvait vivre 20 ans.",r:[5,2,3]},
+  {a:.60,b:.70,k:"L’abattoir",t:"En France, un bovin est abattu toutes les 8 secondes environ.",r:[1]},
+  {a:.70,b:.78,k:"L’habillage",t:"On retire la peau, puis les viscères. Cuir et tripes : des « éléments fondamentaux pour la rentabilité ».",r:[11,8]},
+  {a:.78,b:.86,k:"La découpe",t:"Environ 250 kg de viande nette pour 670 kg d’animal. Les chutes s’appellent du minerai.",r:[6,9]},
+  {a:.86,b:.945,k:"Le reste",t:"Le cinquième quartier. Dans les études de la filière : sous-produits, rebut, refus.",r:[10,7]},
+  {a:.945,b:.97,k:"0 %",t:"Tout a été valorisé.",r:[]},
+  {a:.97,b:.99,k:"Bilan",t:"Rien n’est perdu.",r:[]},
+  {a:.99,b:1.01,k:"Commande suivante",t:"La suivante est déjà née.",r:[]}];
 /* Slogans du paradis qui surgissent dans l'enfer, en part de la séquence */
-const LIGHTS=[[.15,"Le respect, à chaque étape."],[.37,"De sa naissance à son départ."],[.62,"Tout est utilisé."],[.86,"Merci, la vache."]];
+const LIGHTS=[[.14,"Le respect, à chaque étape."],[.38,"De sa naissance à son départ."],[.65,"Le respect, jusqu’au bout."],[.82,"Tout est utilisé."],[.955,"Merci, la vache."]];
 
 /* Bienfaits — la langue de la maison */
 const BF={
@@ -729,15 +735,21 @@ $$("[data-refuse]").forEach(b=>b.addEventListener("click",()=>unlock(true)));
    LA SÉQUENCE
    ================================================================== */
 const enfer=$("#enfer");enfer.style.height=(FRAMES.n*FRAMES.vh+100)+"vh";
-const canvas=$("#film"),ctx=canvas.getContext("2d"),fno=$("#fno"),capK=$("#capK"),capT=$("#capT");
+const screen=$("#screen"),canvas=$("#film"),ctx=canvas.getContext("2d"),fno=$("#fno"),capK=$("#capK"),capT=$("#capT");
 let cur=0,capCur=-1,dpr=1;
-function resizeFilm(){dpr=Math.min(2,devicePixelRatio||1);canvas.width=canvas.clientWidth*dpr;canvas.height=canvas.clientHeight*dpr;cur=0;onScroll()}
+function resizeFilm(){dpr=Math.min(2,devicePixelRatio||1);canvas.width=screen.clientWidth*dpr;canvas.height=screen.clientHeight*dpr;cur=0;onScroll()}
 function draw(i){
   let im=load(i);
   if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<FRAMES.n;d++){const a=imgs[i-d],b=imgs[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}if(im&&!im.complete){im.onload=()=>{cur=0;onScroll()};return}}
   if(!im||!im.naturalWidth){load(i).onload=()=>{cur=0;onScroll()};return}
-  const W=canvas.width,H=canvas.height,fit=W<H?Math.min:Math.max,s=fit(W/im.naturalWidth,H/im.naturalHeight); // portrait : image entière
-  const w=im.naturalWidth*s,h=im.naturalHeight*s;ctx.fillStyle="#0a0908";ctx.fillRect(0,0,W,H);ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+  const W=canvas.width,H=canvas.height,s=Math.min(W/im.naturalWidth,H/im.naturalHeight);   // image entière, jamais recadrée
+  const w=im.naturalWidth*s,h=im.naturalHeight*s,bg=edge(im);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+  screen.style.backgroundColor=bg}
+/* couleur du fond de l'image (coin haut gauche) : la scène se prolonge jusqu'aux bords */
+const probe=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
+function edge(im){if(im._bg)return im._bg;probe.canvas.width=4;probe.canvas.height=4;probe.drawImage(im,0,0,im.naturalWidth*.02,im.naturalHeight*.02,0,0,4,4);
+  const d=probe.getImageData(0,0,4,4).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
+  return im._bg=`rgb(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)})`}
 function caption(i){
   const f=(i-1)/Math.max(1,FRAMES.n-1),c=CAPTIONS.findIndex(c=>f>=c.a&&f<c.b);if(c===capCur)return;capCur=c;
   capT.classList.add("fade");
@@ -752,7 +764,7 @@ function frame(){
   enfer.style.setProperty("--f",p.toFixed(4));
   if(i!==cur){
     if(cur&&i>cur){const hit=LIGHTS.find(([f])=>{const k=at01(f);return k>cur&&k<=i&&k!==lastLight});if(hit){lastLight=at01(hit[0]);flashLight(hit[1])}}
-    cur=i;draw(i);fno.textContent=`${pad(i)} / ${FRAMES.n}`;caption(i);load(i+1);load(i+2)}}
+    cur=i;draw(i);fno.textContent=`${String(i).padStart(3,"0")} / ${String(FRAMES.n).padStart(3,"0")}`;caption(i);load(i+1);load(i+2)}}
 let ticking=false;
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;frame()})}
 addEventListener("scroll",onScroll,{passive:true});
