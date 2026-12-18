@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Maison Chuchote — La Vache Entière</title>
+<style>
+  :root{
+    --ivoire:#f7f3ea; --encre:#1b1a17; --or:#a8864a; --or-clair:#d9c08a; --vert:#2e5a3c;
+    --nuit:#0b0b0a; --os:#ede8dc; --os-dim:#8a857b; --sang:#8c1d1d; --sang-clair:#c24a4a;
+    --serif:Georgia,"Times New Roman",serif; --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace;
+    --pad:clamp(20px,5vw,80px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivoire);color:var(--encre);font:400 17px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:1px solid var(--or);outline-offset:4px}
+
+  /* ---------- FAÇADE ---------- */
+  body{padding-top:64px}
+  .facade{position:relative;z-index:2;background:var(--ivoire);min-height:100vh;clip-path:inset(0 0 0 0);transition:clip-path .15s linear}
+  .facade .top{display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad);border-bottom:1px solid rgba(27,26,23,.14)}
+  .brand{font-family:var(--serif);font-size:22px;letter-spacing:.32em;text-transform:uppercase}
+  .facade nav{font:400 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:flex;gap:36px}
+  .hero{padding:clamp(70px,12vw,170px) var(--pad) clamp(60px,9vw,120px);text-align:center}
+  .hero .eyebrow{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+  .hero h1{font-weight:400;font-size:clamp(46px,8.4vw,128px);line-height:.98;letter-spacing:-.02em;margin:34px auto 0;max-width:12ch}
+  .hero h1 em{font-style:italic;color:var(--vert)}
+  .hero p{max-width:44ch;margin:36px auto 0;color:#4a473f;font-size:clamp(17px,1.6vw,21px)}
+  .hairline{display:block;width:1px;height:90px;background:var(--or);margin:0 auto 40px}
+
+  .pieces{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(27,26,23,.14)}
+  .piece{padding:clamp(36px,5vw,72px) clamp(24px,3vw,48px);border-right:1px solid rgba(27,26,23,.14)}
+  .piece:last-child{border-right:0}
+  .piece .n{font:500 11px/1 var(--sans);letter-spacing:.24em;color:var(--or)}
+  .piece h3{font-weight:400;font-size:clamp(26px,2.6vw,38px);line-height:1.1;margin:22px 0 16px}
+  .piece p{color:#4a473f;font-size:16px}
+  .piece .price{display:block;margin-top:26px;font:500 13px/1 var(--sans);letter-spacing:.14em;color:var(--encre)}
+
+  .serment{background:var(--encre);color:var(--ivoire);text-align:center;padding:clamp(80px,11vw,150px) var(--pad)}
+  .serment blockquote{font-size:clamp(26px,3.6vw,50px);line-height:1.25;max-width:24ch;margin:0 auto;font-weight:400}
+  .serment cite{display:block;margin-top:34px;font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--or-clair);font-style:normal}
+
+  /* ---------- CONTRÔLE ÉPLUCHER ---------- */
+  .peel{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(247,243,234,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(27,26,23,.14);padding:18px var(--pad);display:flex;align-items:center;gap:24px;font:400 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .peel label{white-space:nowrap}
+  .peel input{flex:1;accent-color:var(--or)}
+  .peel output{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ---------- ARRIÈRE-PLAN ---------- */
+  .stage{display:grid}
+  .stage>*{grid-area:1/1}
+  .arriere{position:relative;min-height:100vh;background:var(--nuit);color:var(--os);padding:clamp(70px,10vw,140px) var(--pad);font:400 14px/1.7 var(--mono)}
+  .arriere .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--os-dim)}
+  .arriere h2{font:400 clamp(34px,4.6vw,68px)/1.05 var(--serif);margin:22px 0 40px;max-width:18ch}
+  .faits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #262522}
+  .fait{padding:34px 36px 34px 0;border-bottom:1px solid #262522}
+  .fait:nth-child(even){padding-left:36px;padding-right:0;border-left:1px solid #262522}
+  .fait .lieu{color:var(--sang-clair);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .fait p{margin-top:12px;color:var(--os);font-size:15px}
+  .fait small{display:block;margin-top:12px;color:var(--os-dim);font-size:12px}
+  .fait a{color:var(--os);border-bottom:1px solid var(--os-dim);text-decoration:none}
+  .fait a:hover{border-color:var(--os)}
+  .bilan{margin-top:70px;font:400 clamp(20px,2.4vw,30px)/1.4 var(--serif);max-width:46ch;color:var(--os)}
+  .note{margin-top:40px;color:var(--os-dim);font-size:12px;max-width:80ch}
+
+  @media(max-width:860px){
+    .pieces{grid-template-columns:1fr}.piece{border-right:0;border-bottom:1px solid rgba(27,26,23,.14)}
+    .faits{grid-template-columns:1fr}.fait:nth-child(even){padding-left:0;border-left:0}
+    .facade nav{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.facade{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="peel">
+  <label for="p">Éplucher la façade</label>
+  <input id="p" type="range" min="0" max="100" value="0" aria-describedby="p-out">
+  <output id="p-out" for="p">0 %</output>
+</div>
+
+<div class="stage">
+<div class="arriere" id="arriere" aria-label="Ce qui se passe derrière la façade">
+  <div class="k">Derrière la façade — documents</div>
+  <h2>Ce que la carte ne montre pas.</h2>
+  <div class="faits">
+    <div class="fait">
+      <div class="lieu">Charlieu (Loire), 2025</div>
+      <p>Caméras au sol, entrée du box d’immobilisation.</p>
+      <small>Selon L214 · <a href="https://www.l214.com/communications/20250424-enquete-abattoir-charlieu/" target="_blank" rel="noopener noreferrer">l’enquête</a></small>
+    </div>
+    <div class="fait">
+      <div class="lieu">Luxeuil-les-Bains, 2026</div>
+      <p>Bovins saignés et suspendus conscients, selon l’association.</p>
+      <small>Selon L214 · <a href="https://www.l214.com/enquetes/2026/abattoir-luxeuil-les-bains/" target="_blank" rel="noopener noreferrer">l’enquête</a></small>
+    </div>
+    <div class="fait">
+      <div class="lieu">Sobeval (Dordogne), 2020</div>
+      <p>Abattage de veaux. La présure vient de la caillette de veaux non sevrés.</p>
+      <small>Selon L214 · <a href="https://www.l214.com/communications/20200220-enquete-veaux-abattoir-sobeval/" target="_blank" rel="noopener noreferrer">l’enquête et le rapport de 66 pages</a></small>
+    </div>
+    <div class="fait">
+      <div class="lieu">Brésil, 2016</div>
+      <p>Vaches marquées, électrocutées et battues. Fournisseurs de JBS, selon PETA.</p>
+      <small>Selon PETA · <a href="https://www.peta.org/media/news-releases/video-cows-branded-shocked-beaten-leather-car-interiors-shoes-bags-sofas/" target="_blank" rel="noopener noreferrer">le communiqué</a></small>
+    </div>
+  </div>
+  <p class="bilan">Chaque ligne de cette carte correspond à un animal. Le programme ne parle que de ce qui est vendu.</p>
+  <p class="note">Ce site ne contient aucune image ni vidéo d’abattage. Les descriptions viennent des organisations citées et n’ont pas été vérifiées de façon indépendante.</p>
+</div>
+
+
+<div class="facade" id="facade">
+  <div class="top">
+    <div class="brand">Maison Chuchote</div>
+    <nav aria-label="Navigation"><a href="#carte">La carte</a><a href="#engagement">Engagement</a><a href="#maison">La maison</a></nav>
+  </div>
+
+  <section class="hero">
+    <span class="hairline" aria-hidden="true"></span>
+    <div class="eyebrow">Le Programme Zéro-Reste</div>
+    <h1>Une vache, <em>entière.</em></h1>
+    <p>Chaque pièce choisie, chaque morceau honoré. Rien ne se perd, parce que tout a sa place dans une attention que nous cultivons depuis toujours.</p>
+  </section>
+
+  <section class="pieces" id="carte">
+    <article class="piece">
+      <span class="n">I — LA PIÈCE NOBLE</span>
+      <h3>Le filet, le faux-filet, la bavette.</h3>
+      <p>Prélevées avec soin, présentées avec la dignité qu’elles méritent.</p>
+      <span class="price">À PARTIR DE 38 € / KG</span>
+    </article>
+    <article class="piece">
+      <span class="n">II — LA CUIR</span>
+      <h3>Une peau, pleine fleur, sans défaut.</h3>
+      <p>Tannée lentement, lissée jusqu’à effacer tout ce qu’elle a été.</p>
+      <span class="price">SUR DEVIS · ÉDITION LIMITÉE</span>
+    </article>
+    <article class="piece">
+      <span class="n">III — LE RESTE</span>
+      <h3>Os, cornes, sabots, sang.</h3>
+      <p>Chaque élément trouve une destination, de la gélatine au crochet de bijou.</p>
+      <span class="price">100 % VALORISÉ</span>
+    </article>
+  </section>
+
+  <section class="serment" id="engagement">
+    <blockquote>Nous ne jetons rien. Nous ne disons rien de trop.</blockquote>
+    <cite>Engagement de la Maison</cite>
+  </section>
+</div>
+</div>
+
+<script>
+  (function(){
+    const p=document.getElementById('p'),out=document.getElementById('p-out'),f=document.getElementById('facade');
+    function set(v){
+      f.style.clipPath='inset(0 0 0 '+v+'%)';
+      out.textContent=v+' %';
+    }
+    p.addEventListener('input',()=>set(p.value));
+    set(p.value);
+  })();
+</script>
+</body>
+</html>
