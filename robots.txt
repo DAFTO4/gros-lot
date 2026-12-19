@@ -7,6 +7,6 @@
 User-agent: *
 Allow: /gros-lot/epluche/
 Disallow: /gros-lot/lot.html
-Disallow: /gros-lot/index.html
+Disallow: /gros-lot/index-ancienne.html
 
 Sitemap: https://dafto4.github.io/gros-lot/sitemap.xml
