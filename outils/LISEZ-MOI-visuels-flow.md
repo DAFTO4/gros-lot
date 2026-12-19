@@ -28,13 +28,33 @@ Dans le dossier **`visuels-flow/`** à la racine du dépôt
 (`site-a-publier/visuels-flow/`). Il est ignoré par git : les bruts ne
 seront jamais commités par accident.
 
+## Retouche de cohérence (avant intégration)
+
+Les images après les 6 premières ont besoin d'une retouche systématique :
+fond blanc pur (texture diagonale supprimée), animal réduit à une échelle
+constante, ligne de sol commune. L'outil `outils/retoucher-visuels.py`
+l'automatise (prérequis : `pip install Pillow numpy`). Les 6 premières,
+référence de cohérence, ne sont pas touchées ; les positions déjà à la
+bonne échelle ne reçoivent que le fond. Simulation par défaut, rapport et
+planche-contact de contrôle dans le dossier de sortie :
+
+```
+python outils/retoucher-visuels.py visuels-flow --references 6 --sans-echelle-pour 7-9,19-29 --apercus --masques
+python outils/retoucher-visuels.py visuels-flow --references 6 --sans-echelle-pour 7-9,19-29 --apercus --masques --appliquer
+```
+
+Contrôler `visuels-flow-retouche/controle/planche-contact.jpg` et le
+rapport (alertes par image), puis intégrer le dossier retouché.
+Restent manuelles : les régénérations (écornage, croissance, continuité
+suspendue) et les défauts dans le sujet lui-même.
+
 ## La commande unique
 
 Depuis la racine du dépôt, dans un terminal :
 
 ```
-python outils/integrer-visuels.py visuels-flow              ← simulation, rien n'est écrit
-python outils/integrer-visuels.py visuels-flow --appliquer --definitif
+python outils/integrer-visuels.py visuels-flow-retouche              ← simulation, rien n'est écrit
+python outils/integrer-visuels.py visuels-flow-retouche --appliquer --definitif
 ```
 
 Ou simplement : dis à ALICE « les visuels Flow sont déposés, intègre-les ».

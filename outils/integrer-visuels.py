@@ -155,7 +155,7 @@ def main():
                                Image.LANCZOS)
             jpg = sortie / f"vache-{i:03d}.jpg"
             webp = sortie / f"vache-{i:03d}.webp"
-            im.save(jpg, "JPEG", quality=args.qualite_jpg, optimize=True)
+            im.save(jpg, "JPEG", quality=args.qualite_jpg, optimize=True, progressive=True)
             im.save(webp, "WEBP", quality=args.qualite_webp, method=6)
             total_jpg += jpg.stat().st_size
             total_webp += webp.stat().st_size

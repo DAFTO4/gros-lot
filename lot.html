@@ -147,7 +147,7 @@
     button {
       background: transparent;
       color: var(--os);
-      border: 1px solid var(--sang);
+      border: 1px solid #b03430;
       padding: 14px 24px;
       min-height: 48px;
       font-family: var(--mono);
@@ -198,9 +198,9 @@
     .src b{display:block;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.3;margin-bottom:6px}
     .src small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--os-dim);line-height:1.6}
     a.src:hover b{text-decoration:underline}
-    .src.todo{border-top:1px dashed var(--line);opacity:.55}
+    .src.todo{border-top:1px dashed var(--line)}
     .doc{margin-top:28px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--os-dim);letter-spacing:.04em}
-    .doc a{color:var(--os-dim)}
+    .doc a{color:var(--os-dim);display:inline-block;padding:6px 0}
     @media(max-width:720px){.cols{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--line)}main{padding:0 20px 72px}.gate{margin:36px auto}}
   </style>
 </head>
@@ -229,7 +229,7 @@
       <button type="button" id="open">Regarder en face</button>
     </div>
 
-    <div class="dos" id="dos">
+    <div class="dos" id="dos" tabindex="-1">
       <div class="cols">
         <div class="col"><h2>Ce qui se passe</h2><div id="real"></div></div>
         <div class="col"><h2>Ce qu'on en fait</h2><div id="prod"></div></div>
@@ -291,7 +291,7 @@
 
       document.getElementById("open").addEventListener("click", function () {
         document.getElementById("gate").style.display = "none";
-        document.getElementById("dos").classList.add("open");
+        const dos=document.getElementById("dos");dos.classList.add("open");dos.focus({preventScroll:true});
       });
     })();
   </script>
