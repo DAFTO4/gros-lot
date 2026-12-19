@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:hover{background:var(--sage)}
 .btn i{font-style:normal;transition:transform .4s var(--ease)}
 .btn:hover i{transform:translateX(6px)}
-.lnk{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--hair);padding-bottom:6px;transition:color .3s,border-color .3s}
+.lnk{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--hair);padding:16px 0 6px;min-height:44px;transition:color .3s,border-color .3s}
 .lnk:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- en-tête ---------- */
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mark b{font:400 30px/1 var(--serif)}
 .mark sup{font:500 9px/1 var(--sans);margin-left:2px;vertical-align:top;position:relative;top:4px}
 .top nav{display:flex;gap:40px}
-.top nav a{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.top nav a{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:16px 0;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent;transition:border-color .3s}
 .top nav a:hover{border-color:var(--gold)}
 .pill{position:fixed;right:24px;top:24px;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 18px;background:rgba(245,240,230,.92);backdrop-filter:blur(8px);border:1px solid var(--hair);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:opacity .4s,transform .4s var(--ease)}
 .pill b{font:400 20px/1 var(--serif);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
@@ -156,6 +156,8 @@ L'ATELIER
 #cow .pc:hover .hl,#cow .pc:focus-visible .hl{fill:rgba(28,26,22,.30)}
 #cow .pc:hover .zone,#cow .pc:focus-visible .zone{stroke:var(--ink);stroke-width:1.1}
 #cow .nm{font:500 11px var(--mono);fill:rgba(28,26,22,.85);paint-order:stroke;stroke:rgba(245,240,230,.85);stroke-width:3px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .25s}
+#atelier[data-step="1"] #cow .L-cuir .nm,#atelier[data-step="2"] #cow .L-viande .nm{opacity:1}
+#atelier[data-step="1"] #cow .L-cuir .pc.gone .nm,#atelier[data-step="2"] #cow .L-viande .pc.gone .nm{opacity:0}
 #cow .pc:hover .nm,#cow .pc:focus-visible .nm{opacity:1;fill:var(--iv);stroke:var(--ink)}
 #cow .L-reste{opacity:0;transition:opacity .8s}
 #cow .L-reste .ring{fill:var(--iv);stroke:var(--ink);stroke-width:.9;transition:r .3s var(--ease),fill .3s}
