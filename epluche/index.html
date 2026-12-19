@@ -159,6 +159,7 @@ L'ATELIER
 #cow .silhouette{fill:none;stroke:var(--ink);stroke-width:.7;opacity:0;transition:opacity 1s;pointer-events:none}
 #atelier[data-step="4"] #cow .silhouette{opacity:.55;stroke-dasharray:1.4 3.4}
 #cow .erase{fill:var(--iv);opacity:0;transition:opacity .7s var(--ease);pointer-events:none}
+#cow .erase.e1{fill:var(--sang)}
 #atelier[data-step="1"] #cow .erase.e1.on{opacity:1}
 #atelier[data-step="2"] #cow .erase.e2.on{opacity:1}
 #cow .pc{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:50% 50%;transition:transform .7s var(--ease),opacity .7s var(--ease)}
@@ -166,6 +167,7 @@ L'ATELIER
 #cow .zone{fill:transparent;stroke:transparent;stroke-width:.9;stroke-linejoin:round;transition:stroke .25s}
 #cow .hl{fill:transparent;transition:fill .25s;pointer-events:none}
 #cow .pc:hover .hl,#cow .pc:focus-visible .hl{fill:rgba(28,26,22,.30)}
+#atelier[data-step="1"] #cow .L-cuir .pc:hover .hl,#atelier[data-step="1"] #cow .L-cuir .pc:focus-visible .hl{fill:rgba(161,45,42,.38)}
 #cow .pc:hover .zone,#cow .pc:focus-visible .zone{stroke:var(--ink);stroke-width:1.1}
 #cow .nm{font:500 11px var(--mono);fill:rgba(28,26,22,.85);paint-order:stroke;stroke:rgba(245,240,230,.85);stroke-width:3px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .25s}
 #atelier[data-step="1"] #cow .L-cuir .nm,#atelier[data-step="2"] #cow .L-viande .nm{opacity:1}
@@ -195,7 +197,7 @@ L'ATELIER
 .tip span{display:block;margin-top:4px;font:500 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#b3aca0}
 
 /* panier */
-.order{position:sticky;top:96px;border-top:1px solid var(--ink);display:flex;flex-direction:column;max-height:calc(100vh - 128px);max-height:calc(100svh - 128px)}
+.order{position:sticky;top:96px;margin-top:140px;border-top:1px solid var(--ink);display:flex;flex-direction:column;max-height:calc(100vh - 268px);max-height:calc(100svh - 268px)}
 .order .oh{display:flex;justify-content:space-between;align-items:flex-end;padding:20px 0 16px}
 .order .oh strong{font:400 64px/.85 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
 .order .oh strong sup{font-size:.36em;vertical-align:top;position:relative;top:.2em}
@@ -321,7 +323,7 @@ RESPONSIVE · MOUVEMENT RÉDUIT
 =================================================================== */
 @media(max-width:1060px){
 .desk{grid-template-columns:1fr}
-.order{position:relative;top:0;max-height:none}
+.order{position:relative;top:0;margin-top:0;max-height:none}
 .olist{max-height:320px}
 }
 @media(max-width:960px){
@@ -744,7 +746,14 @@ function setStep(s){
   [[1,".L-cuir"],[2,".L-viande"],[3,".L-reste"]].forEach(([k,sel])=>{const g=$(sel);if(g){if(k===s)g.removeAttribute("aria-hidden");else g.setAttribute("aria-hidden","true")}});
   $("#say").textContent=STEPS[s].say;const all=$("#all");all.textContent=STEPS[s].all;all.hidden=!STEPS[s].all;
   $("#hint").textContent=s===4?"Il ne reste que le contour.":s===3?"Touchez un repère pour l’ajouter à votre commande.":"Touchez une pièce pour l’ajouter à votre commande.";
-  pieces.forEach(p=>{p.g.setAttribute("tabindex",p.l===s&&!p.taken?"0":"-1")})}
+  /* onglet commande : bord supérieur aligné au pixel sur le dessin de la vache */
+function alignOrder(){const o=$("#order"),st=$(".cowstage"),dk=$(".desk");if(!o||!st||!dk)return;
+  if(innerWidth<=1060){o.style.marginTop="0px";return}
+  o.style.marginTop=Math.max(0,Math.round(st.getBoundingClientRect().top-dk.getBoundingClientRect().top))+"px"}
+alignOrder();addEventListener("resize",alignOrder);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignOrder);
+
+pieces.forEach(p=>{p.g.setAttribute("tabindex",p.l===s&&!p.taken?"0":"-1")})}
 
 function fly(p){
   const g=p.g;
