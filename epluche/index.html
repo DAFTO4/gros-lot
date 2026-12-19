@@ -25,7 +25,7 @@
    Espacements : 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128
    =================================================================== */
 :root{
-  --iv:#f5f0e6;--iv2:#ece5d6;--ink:#1c1a16;--ink2:#5b564c;--gold:#94743f;--gold2:#c9ab72;--sage:#2f4a37;--hair:rgba(28,26,22,.14);
+  --iv:#f5f0e6;--iv2:#ece5d6;--ink:#1c1a16;--ink2:#5b564c;--gold:#7d6234;--gold2:#c9ab72;--sage:#2f4a37;--hair:rgba(28,26,22,.14);
   --nuit:#0a0908;--nuit2:#131110;--os:#ebe5d7;--osd:#8e887c;--sang:#a12d2a;--sangc:#d4574f;--line:#26231f;
   --serif:"Garamond EB","EB Garamond",Garamond,Georgia,serif;--sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:Plex,"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.7,.2,1);
@@ -142,7 +142,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #cow .pc{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:50% 50%;transition:transform .7s var(--ease),opacity .7s var(--ease),filter .3s}
 #cow .pc.gone{pointer-events:none}
 #cow .pc .hit{stroke:transparent;stroke-width:0}
-#cow .L-cuir .pc:hover .hl,#cow .L-cuir .pc:focus-visible .hl{fill:rgba(148,116,63,.18)}
+#cow .L-cuir .pc:hover .hl,#cow .L-cuir .pc:focus-visible .hl{fill:rgba(125,98,52,.18)}
 #cow .hl{fill:transparent;transition:fill .25s}
 #cow .L-viande .pc .fl{stroke:#f8efe4;stroke-width:1.3;stroke-linejoin:round}
 #cow .L-viande .pc:hover .hl,#cow .L-viande .pc:focus-visible .hl{fill:rgba(47,74,55,.32)}
@@ -152,6 +152,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #cow .L-reste .dot{fill:var(--gold)}
 #cow .L-reste text{font:400 italic 13px var(--serif);fill:var(--gold);pointer-events:none}
 #cow .L-reste .pc:hover .ring,#cow .L-reste .pc:focus-visible .ring{fill:var(--iv2);r:17}
+#cow .pc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#cow .L-reste .pc:focus-visible .ring{stroke:var(--ink);stroke-width:1.6}
+.lnk:disabled{opacity:.45;cursor:default}
 #cow .L-reste .pulse{fill:none;stroke:var(--gold);stroke-width:.7;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s var(--ease) infinite}
 @keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
 #atelier[data-step="1"] #cow .L-viande,#atelier[data-step="1"] #cow .L-reste{pointer-events:none}
@@ -179,7 +182,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--gold);transition:width .8s var(--ease)}
 .olist{list-style:none;overflow:auto;flex:1;min-height:120px;scrollbar-width:thin}
 .olist li{display:grid;grid-template-columns:32px 1fr;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--hair);animation:enter .6s var(--ease) both}
-@keyframes enter{from{opacity:0;transform:translateY(-8px);background:rgba(148,116,63,.12)}to{opacity:1;transform:none;background:transparent}}
+@keyframes enter{from{opacity:0;transform:translateY(-8px);background:rgba(125,98,52,.12)}to{opacity:1;transform:none;background:transparent}}
 .olist .no{font:400 italic 15px/1.4 var(--serif);color:var(--gold);grid-row:span 3}
 .olist b{font:400 20px/1.2 var(--serif)}
 .olist .to{font:500 10px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:2px}
@@ -324,6 +327,7 @@ body:not(.unlocked) .back{display:none}
   .rv{opacity:1;transform:none;transition:none}
   .seal .ring,.lex dt::after,.ticks i,.olist li,#cow .pc,.veil{transition:none;animation:none}
   .seal .rot,#cow .L-reste .pulse{animation:none}
+  .btn,.btn i,.lnk,.steps button,.lot::before,.bar i,.tip,.flash,.film .cap2 p,#cow .hl,#cow .L-reste,#cow .L-reste .ring{transition:none}
 }
 </style>
 </head>
@@ -334,7 +338,7 @@ body:not(.unlocked) .back{display:none}
      ================================================================ -->
 <header class="top"><div class="wrap">
   <a class="mark" href="#" aria-label="Chuchote, accueil">
-    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1.5c2.5 0 4 1.6 4 3.6v1.2c3.4.9 5.5 3.2 5.5 6.9v11.6c0 2.6-2 4.7-4.6 4.7H6.1c-2.6 0-4.6-2.1-4.6-4.7V13.2c0-3.7 2.1-6 5.5-6.9V5.1c0-2 1.5-3.6 4-3.6Z" fill="none" stroke="#94743f" stroke-width="1"/><circle cx="11" cy="5.4" r="1.6" fill="none" stroke="#94743f" stroke-width="1"/><path d="M6 17.5h10M6 20.5h10M6 23.5h6" stroke="#94743f" stroke-width=".8"/></svg>
+    <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1.5c2.5 0 4 1.6 4 3.6v1.2c3.4.9 5.5 3.2 5.5 6.9v11.6c0 2.6-2 4.7-4.6 4.7H6.1c-2.6 0-4.6-2.1-4.6-4.7V13.2c0-3.7 2.1-6 5.5-6.9V5.1c0-2 1.5-3.6 4-3.6Z" fill="none" stroke="#7d6234" stroke-width="1"/><circle cx="11" cy="5.4" r="1.6" fill="none" stroke="#7d6234" stroke-width="1"/><path d="M6 17.5h10M6 20.5h10M6 23.5h6" stroke="#7d6234" stroke-width=".8"/></svg>
     <b>Chuchote<sup>™</sup></b>
   </a>
   <nav aria-label="Navigation"><a href="#engagements">Nos engagements</a><a href="#atelier">L’atelier</a><a href="#coulisses">Les coulisses</a></nav>
@@ -379,10 +383,10 @@ body:not(.unlocked) .back{display:none}
   </div>
   <div class="desk">
     <div class="bench">
-      <div class="steps" role="list">
-        <button type="button" data-s="1" aria-current="step" role="listitem"><b>i. Le cuir</b><span id="c1">0/9</span></button>
-        <button type="button" data-s="2" disabled role="listitem"><b>ii. La viande</b><span id="c2">0/29</span></button>
-        <button type="button" data-s="3" disabled role="listitem"><b>iii. Le reste</b><span id="c3">0/11</span></button>
+      <div class="steps" aria-label="Étapes de la commande">
+        <button type="button" data-s="1" aria-current="step" aria-label="Étape 1 sur 3 : le cuir, 0 pièce sur 9"><b>i. Le cuir</b><span id="c1">0/9</span></button>
+        <button type="button" data-s="2" disabled aria-label="Étape 2 sur 3 : la viande, 0 pièce sur 29"><b>ii. La viande</b><span id="c2">0/29</span></button>
+        <button type="button" data-s="3" disabled aria-label="Étape 3 sur 3 : le reste, 0 pièce sur 11"><b>iii. Le reste</b><span id="c3">0/11</span></button>
       </div>
       <div class="say"><p id="say">D’abord, la peau. Neuf qualités, pleine fleur.</p><button type="button" class="lnk" id="all">Ajouter tout le cuir</button></div>
       <div class="cowbox"><svg id="cow" viewBox="-12 0 1024 640" role="group" aria-label="Vache à composer : le cuir, puis la viande, puis le reste"><defs>
@@ -446,7 +450,7 @@ body:not(.unlocked) .back{display:none}
     <div>
       <div class="big" id="big" aria-live="off">0</div>
       <p class="lbl">bovins abattus en France depuis que vous avez ouvert cette page.</p>
-      <p class="base">Rythme moyen annualisé, calculé à partir des abattages de 2024&#8239;: 3&#8239;007&#8239;000 gros bovins et 989&#8239;000 veaux de boucherie<a class="ref" href="#s1">1</a>. Soit environ un toutes les 8&#8239;secondes.</p>
+      <p class="base">Rythme moyen annualisé, calculé à partir des abattages de 2024&#8239;: 3&#8239;007&#8239;000 gros bovins et 989&#8239;000 veaux de boucherie<a class="ref" href="#s1" aria-label="Source 1">1</a>. Soit environ un toutes les 8&#8239;secondes.</p>
       <div class="ticks" id="ticks" aria-hidden="true"></div>
     </div>
   </div>
@@ -458,15 +462,15 @@ body:not(.unlocked) .back{display:none}
     <div><h2 id="h-lex">Il suffit<br>de traduire.</h2><p class="intro">La filière a un mot pour chaque étape. Chaque définition ci-dessous vient de ses propres documents, ou de sources officielles.</p></div>
   </div>
   <dl class="lex">
-    <div class="rw"><dt>Valorisation</dt><dd><b>Vendre.</b> Pour l’abatteur, chaque partie doit coûter le moins possible à enlever, ou rapporter le plus possible<a class="ref" href="#s7">7</a>.</dd></div>
-    <div class="rw"><dt>Habillage</dt><dd><b>Retirer la peau, puis les viscères.</b><a class="ref" href="#s11">11</a></dd></div>
-    <div class="rw"><dt>Vache de réforme</dt><dd><b>Une vache laitière envoyée à l’abattoir</b> quand sa production baisse<a class="ref" href="#s4">4</a>. Causes principales&#8239;: reproduction, mamelles, boiteries<a class="ref" href="#s5">5</a>.</dd></div>
-    <div class="rw"><dt>Durée de vie productive</dt><dd><b>5&#8239;ans et 11&#8239;mois</b> en moyenne pour une vache laitière, en 2024<a class="ref" href="#s2">2</a>. Elle peut vivre jusqu’à 20&#8239;ans<a class="ref" href="#s3">3</a>.</dd></div>
-    <div class="rw"><dt>Atelier spécialisé</dt><dd><b>Là où partent les veaux mâles</b> nés dans les élevages laitiers, vers l’âge de deux semaines<a class="ref" href="#s4">4</a>.</dd></div>
-    <div class="rw"><dt>Cinquième quartier</dt><dd><b>Tout ce qui n’est pas la carcasse</b>&#8239;: abats, peau, sang, os, graisses, contenu digestif<a class="ref" href="#s10">10</a>.</dd></div>
-    <div class="rw"><dt>Coproduit</dt><dd><b>Sous-produit, rebut, refus</b>&#8239;: les autres noms qu’emploient, selon l’étude, les interlocuteurs de la filière<a class="ref" href="#s7">7</a>.</dd></div>
-    <div class="rw"><dt>Minerai</dt><dd><b>Des chutes de découpe</b>, utilisées dans la viande hachée et les plats cuisinés<a class="ref" href="#s9">9</a>.</dd></div>
-    <div class="rw"><dt>Cuir et produits tripiers</dt><dd><q>Éléments fondamentaux pour la rentabilité</q> de la filière veaux, selon son vice-président à Interbev<a class="ref" href="#s8">8</a>.</dd></div>
+    <div class="rw"><dt>Valorisation</dt><dd><b>Vendre.</b> Pour l’abatteur, chaque partie doit coûter le moins possible à enlever, ou rapporter le plus possible<a class="ref" href="#s7" aria-label="Source 7">7</a>.</dd></div>
+    <div class="rw"><dt>Habillage</dt><dd><b>Retirer la peau, puis les viscères.</b><a class="ref" href="#s11" aria-label="Source 11">11</a></dd></div>
+    <div class="rw"><dt>Vache de réforme</dt><dd><b>Une vache laitière envoyée à l’abattoir</b> quand sa production baisse<a class="ref" href="#s4" aria-label="Source 4">4</a>. Causes principales&#8239;: reproduction, mamelles, boiteries<a class="ref" href="#s5" aria-label="Source 5">5</a>.</dd></div>
+    <div class="rw"><dt>Durée de vie productive</dt><dd><b>5&#8239;ans et 11&#8239;mois</b> en moyenne pour une vache laitière, en 2024<a class="ref" href="#s2" aria-label="Source 2">2</a>. Elle peut vivre jusqu’à 20&#8239;ans<a class="ref" href="#s3" aria-label="Source 3">3</a>.</dd></div>
+    <div class="rw"><dt>Atelier spécialisé</dt><dd><b>Là où partent les veaux mâles</b> nés dans les élevages laitiers, vers l’âge de deux semaines<a class="ref" href="#s4" aria-label="Source 4">4</a>.</dd></div>
+    <div class="rw"><dt>Cinquième quartier</dt><dd><b>Tout ce qui n’est pas la carcasse</b>&#8239;: abats, peau, sang, os, graisses, contenu digestif<a class="ref" href="#s10" aria-label="Source 10">10</a>.</dd></div>
+    <div class="rw"><dt>Coproduit</dt><dd><b>Sous-produit, rebut, refus</b>&#8239;: les autres noms qu’emploient, selon l’étude, les interlocuteurs de la filière<a class="ref" href="#s7" aria-label="Source 7">7</a>.</dd></div>
+    <div class="rw"><dt>Minerai</dt><dd><b>Des chutes de découpe</b>, utilisées dans la viande hachée et les plats cuisinés<a class="ref" href="#s9" aria-label="Source 9">9</a>.</dd></div>
+    <div class="rw"><dt>Cuir et produits tripiers</dt><dd><q>Éléments fondamentaux pour la rentabilité</q> de la filière veaux, selon son vice-président à Interbev<a class="ref" href="#s8" aria-label="Source 8">8</a>.</dd></div>
   </dl>
 </div></section>
 
@@ -662,9 +666,14 @@ let step=1,total=0,count=0;
 const per={1:0,2:0,3:0},size={1:0,2:0,3:0};
 pieces.forEach(p=>size[p.l]++);
 
+const STEPNOM={1:"le cuir",2:"la viande",3:"le reste"};
+function labelSteps(){$$(".steps button").forEach(b=>{const k=+b.dataset.s;
+  b.setAttribute("aria-label",`Étape ${k} sur 3 : ${STEPNOM[k]}, ${per[k]} pièce${per[k]>1?"s":""} sur ${size[k]}`)})}
 function setStep(s){
   step=s;at.dataset.step=s;
   $$(".steps button").forEach(b=>{const k=+b.dataset.s;b.disabled=k>s;b.toggleAttribute("aria-current",false);if(k===s)b.setAttribute("aria-current","step");b.classList.toggle("done",k<s)});
+  labelSteps();
+  [[1,".L-cuir"],[2,".L-viande"],[3,".L-reste"]].forEach(([k,sel])=>{const g=$(sel);if(g){if(k===s)g.removeAttribute("aria-hidden");else g.setAttribute("aria-hidden","true")}});
   $("#say").textContent=STEPS[s].say;const all=$("#all");all.textContent=STEPS[s].all;all.hidden=!STEPS[s].all;
   $("#hint").textContent=s===4?"Il ne reste que le contour.":s===3?"Touchez un repère pour l’ajouter à votre commande.":"Touchez une pièce pour l’ajouter à votre commande.";
   pieces.forEach(p=>{p.g.setAttribute("tabindex",p.l===s&&!p.taken?"0":"-1")})}
@@ -681,7 +690,7 @@ function take(p,{quiet=false}={}){
   if(p.taken||p.l!==step)return;p.taken=true;p.g.classList.add("gone");p.g.setAttribute("tabindex","-1");
   if(p.l===3)owned.filter(o=>o.dataset.owner===p.n).forEach(o=>{o.style.transition="opacity .7s";o.style.opacity=0});
   fly(p);total+=p.w;count++;per[p.l]++;
-  $("#c"+p.l).textContent=`${per[p.l]}/${size[p.l]}`;
+  $("#c"+p.l).textContent=`${per[p.l]}/${size[p.l]}`;labelSteps();
   const v=Math.min(100,Math.round(total));
   $("#opct").textContent=v;$("#pillPct").textContent=v;$("#obar").style.width=v+"%";
   // ligne de commande
@@ -707,8 +716,14 @@ function showTip(p,e){tip.querySelector("b").textContent=p.n;tip.querySelector("
 function placeTip(e){tip.style.left=e.clientX+"px";tip.style.top=e.clientY+"px"}
 function hideTip(){tip.classList.remove("on")}
 
-$("#all").addEventListener("click",()=>{const list=pieces.filter(p=>p.l===step&&!p.taken);
-  list.forEach((p,i)=>setTimeout(()=>take(p,{quiet:i<list.length-1}),reduced?0:i*70))});
+const allBtn=$("#all");
+allBtn.addEventListener("click",()=>{if(allBtn.disabled)return;const s=step;
+  const list=pieces.filter(p=>p.l===s&&!p.taken);if(!list.length)return;
+  allBtn.disabled=true;
+  list.forEach((p,i)=>setTimeout(()=>take(p,{quiet:i<list.length-1}),reduced?0:i*70));
+  setTimeout(()=>{allBtn.disabled=false;
+    if(step===s&&per[s]===size[s]){setStep(s+1);if(s===3)complete()}},
+    reduced?400:list.length*70+750)});
 $$(".steps button").forEach(b=>b.addEventListener("click",()=>{if(!b.disabled)document.getElementById("atelier").scrollIntoView({behavior:reduced?"auto":"smooth"})}));
 
 function complete(){order.classList.add("complete");$("#go").focus({preventScroll:true})}
@@ -723,6 +738,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pill.classList.a
    ================================================================== */
 const veil=$("#veil"),veilTxt=$("#veilTxt");
 function unlock(refused){
+  try{sessionStorage.setItem("chuchote-coulisses","1")}catch(e){}
   veilTxt.innerHTML=refused?"Vous pouvez refuser.<br><span class=\"r\">Elle, non.</span>":"Voici ce que<br>vous avez commandé.";
   veil.classList.add("on");warm(1,FRAMES.n);
   setTimeout(()=>{document.body.classList.add("unlocked");pill.classList.add("off");resizeFilm();
@@ -754,7 +770,7 @@ function caption(i){
   const f=(i-1)/Math.max(1,FRAMES.n-1),c=CAPTIONS.findIndex(c=>f>=c.a&&f<c.b);if(c===capCur)return;capCur=c;
   capT.classList.add("fade");
   setTimeout(()=>{if(c<0){capK.textContent="";capT.innerHTML="";}else{const C=CAPTIONS[c];capK.textContent=C.k;
-    capT.textContent=C.t;C.r.forEach(n=>{const a=document.createElement("a");a.className="ref";a.href="#s"+n;a.textContent=n;capT.appendChild(a)})}
+    capT.textContent=C.t;C.r.forEach((n,j)=>{if(j)capT.appendChild(document.createTextNode(","));const a=document.createElement("a");a.className="ref";a.href="#s"+n;a.textContent=n;a.setAttribute("aria-label","Source "+n);capT.appendChild(a)})}
     capT.classList.remove("fade")},reduced?0:260)}
 let lastLight=0;
 function frame(){
@@ -794,11 +810,16 @@ $("#again").addEventListener("click",()=>{
     [1,2,3].forEach(k=>$("#c"+k).textContent=`0/${size[k]}`);
     $("#opct").textContent=0;$("#pillPct").textContent=0;$("#obar").style.width="0%";
     olist.innerHTML="";$("#empty").hidden=false;order.classList.remove("complete");
+    try{sessionStorage.removeItem("chuchote-coulisses")}catch(e){}
     setStep(1);document.body.classList.remove("unlocked");cur=0;capCur=-1;
     document.getElementById("atelier").scrollIntoView({behavior:"auto"});
     setTimeout(()=>veil.classList.remove("on"),reduced?300:900)},reduced?300:1000)});
 
 setStep(1);
+/* retour depuis un lot : les coulisses restent ouvertes le temps de la session */
+try{if(sessionStorage.getItem("chuchote-coulisses")==="1"&&location.hash==="#coulisses"){
+  document.body.classList.add("unlocked");pill.classList.add("off");resizeFilm();draw(1);
+  document.getElementById("enfer").scrollIntoView({behavior:"auto"})}}catch(e){}
 })();
 </script>
 </body>

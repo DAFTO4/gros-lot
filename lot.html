@@ -7,14 +7,24 @@
   <meta name="color-scheme" content="dark">
   <title>(Chut !) — Pièce</title>
   <style>
+    @font-face{font-family:"Garamond EB";src:url(epluche/fonts/garamond-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:"Garamond EB";src:url(epluche/fonts/garamond-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+    @font-face{font-family:"Garamond EB";src:url(epluche/fonts/garamond-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+    @font-face{font-family:Inter;src:url(epluche/fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Inter;src:url(epluche/fonts/inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:Plex;src:url(epluche/fonts/plex-400.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Plex;src:url(epluche/fonts/plex-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
     :root {
-      --nuit: #0e0e0d;
-      --os: #ede8dc;
-      --os-dim: #8a857b;
-      --sang: #8c1d1d;
-      --line: #262522;
-      --serif: Georgia, "Times New Roman", serif;
-      --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      --nuit: #0a0908;
+      --os: #ebe5d7;
+      --os-dim: #8e887c;
+      --sang: #a12d2a;
+      --sangc: #d4574f;
+      --line: #26231f;
+      --serif: "Garamond EB", "EB Garamond", Garamond, Georgia, serif;
+      --sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: Plex, "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -48,6 +58,9 @@
       padding: 0 24px 96px;
     }
 
+    .mark { text-align: center; font-family: var(--serif); font-size: 24px; margin: 0 0 28px; }
+    .mark sup { font-family: var(--sans); font-weight: 500; font-size: 9px; margin-left: 2px; vertical-align: top; position: relative; top: 4px; }
+
     nav.lots {
       display: flex;
       justify-content: center;
@@ -74,7 +87,7 @@
 
     nav.lots a[aria-current="page"] {
       color: var(--os);
-      border-bottom-color: var(--sang);
+      border-bottom-color: var(--sangc);
     }
 
     header {
@@ -85,7 +98,7 @@
     .lot-id {
       font-size: 11px;
       letter-spacing: 0.14em;
-      color: var(--sang);
+      color: var(--sangc);
       text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -167,13 +180,13 @@
     .dos{display:none;margin:40px 0}
     .dos.open{display:block;animation:lever .9s cubic-bezier(.2,.7,.2,1) both}
     @keyframes lever{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    @media(prefers-reduced-motion:reduce){.dos.open{animation:none}}
+    @media(prefers-reduced-motion:reduce){.dos.open{animation:none}button{transition:none}}
     .cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
     .col{padding:24px;border-right:1px solid var(--line)}
     .col:last-child{border-right:0}
     .col h2{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--os-dim);margin-bottom:18px}
     .src{display:block;padding:14px 0;border-top:1px solid var(--line);color:var(--os);text-decoration:none}
-    .src b{display:block;font-weight:500;font-size:15px;line-height:1.3;margin-bottom:6px}
+    .src b{display:block;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.3;margin-bottom:6px}
     .src small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--os-dim);line-height:1.6}
     a.src:hover b{text-decoration:underline}
     .src.todo{border-top:1px dashed var(--line);opacity:.55}
@@ -186,8 +199,10 @@
   <div class="sang-drop" aria-hidden="true"></div>
 
   <main>
+    <p class="mark">Chuchote<sup>™</sup></p>
+
     <nav class="lots" aria-label="Pièces périphériques">
-      <a href="index.html">← Centre</a>
+      <a href="epluche/#coulisses">← Les coulisses</a>
       <a href="lot.html?id=01" data-lot="01">01. Chair</a>
       <a href="lot.html?id=02" data-lot="02">02. Peau</a>
       <a href="lot.html?id=03" data-lot="03">03. Os</a>
@@ -220,7 +235,7 @@
       const TODO={todo:true};
       const lots = {
         "01": {label:"LOT 01 / CHAIR",title:"Chair & muscles",sub:"Découpée, emballée sous vide, séparée de l'animal.",
-          real:[R("L214","Abattoir de Charlieu (Loire) — caméras au sol, entrée du box d'immobilisation","2025","https://www.l214.com/communications/20250424-enquete-abattoir-charlieu/","Passage avec la vache : à repérer dans la vidéo."),
+          real:[R("L214","Abattoir de Charlieu (Loire) — caméras au sol, entrée du box d'immobilisation","2025","https://www.l214.com/communications/20250424-enquete-abattoir-charlieu/","Passage avec la vache : repérage en cours."),
                 R("L214","Bigard, Venarey-les-Laumes","2024","https://www.l214.com/communications/20240724-enquete-abattoir-bigard-venarey/","")],
           prod:[TODO,TODO]},
         "02": {label:"LOT 02 / PEAU",title:"Peau (cuir)",sub:"Tannée, lissée, rendue propre jusqu'à l'oubli.",
@@ -243,7 +258,7 @@
                 T("La Maison de Commerce","Couteau de berger, manche en corne de bœuf","https://lamaisondecommerce.com/collection/couteau-de-poche-de-berger-a-manche-en-corne","")]}
       };
       const card=(x,real)=>{
-        if(x.todo){const d=document.createElement("div");d.className="src todo";d.innerHTML="<b>Source à documenter</b>";return d}
+        if(x.todo){const d=document.createElement("div");d.className="src todo";d.innerHTML="<b>Pièce en attente de documentation</b><small>Dossier en cours de constitution.</small>";return d}
         const a=document.createElement("a");a.className="src";a.href=x.u;a.target="_blank";a.rel="noopener noreferrer";
         const b=document.createElement("b");b.textContent=x.t;a.appendChild(b);
         const sm=document.createElement("small");sm.textContent=[x.o,x.y,x.n].filter(Boolean).join(" · ");a.appendChild(sm);return a};
