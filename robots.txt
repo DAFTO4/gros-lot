@@ -1,0 +1,12 @@
+# Chuchote™ — seule la façade est à indexer.
+# Les coulisses, les lots et l'ancienne version restent hors index
+# (balise noindex dans leurs pages).
+# Note : sur GitHub Pages, ce fichier n'est lu par les moteurs que s'il
+# est à la racine du domaine ; ici il documente l'intention, le noindex
+# des pages fait le vrai travail.
+User-agent: *
+Allow: /gros-lot/epluche/
+Disallow: /gros-lot/lot.html
+Disallow: /gros-lot/index.html
+
+Sitemap: https://dafto4.github.io/gros-lot/sitemap.xml
