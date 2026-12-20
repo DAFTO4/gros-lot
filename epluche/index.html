@@ -27,6 +27,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 30%27%3E%3Cpath d=%27M11 1.5c2.5 0 4 1.6 4 3.6v1.2c3.4.9 5.5 3.2 5.5 6.9v11.6c0 2.6-2 4.7-4.6 4.7H6.1c-2.6 0-4.6-2.1-4.6-4.7V13.2c0-3.7 2.1-6 5.5-6.9V5.1c0-2 1.5-3.6 4-3.6Z%27 fill=%27%23f5f0e6%27 stroke=%27%237d6234%27 stroke-width=%271.4%27/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/garamond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/garamond-400i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -54,7 +55,10 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--iv);-webkit-tap-highlight-color:transparent;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus{outline:2px solid var(--gold);outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#atelier:focus{outline:none}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:16px;top:16px;transform:translateY(-80px);z-index:100;background:var(--ink);color:var(--iv);padding:14px 20px;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;transition:transform .25s var(--ease)}
@@ -100,6 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .lead{font:400 clamp(17px,1.35vw,20px)/1.6 var(--sans);color:var(--ink2);max-width:38ch;margin-top:48px}
 .hero .btn{margin-top:48px}
 .seal{position:relative;width:min(100%,440px);aspect-ratio:1;justify-self:center}
+@supports not (aspect-ratio:1){.seal{height:440px}@media(max-width:960px){.seal{height:min(76vw,340px)}}}
 .seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .seal .ring{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.6s var(--ease)}
 .seal.in .ring{stroke-dashoffset:0}
@@ -168,13 +173,13 @@ L'ATELIER
 #cow .pc.gone{pointer-events:none}
 #cow .zone{fill:transparent;stroke:transparent;stroke-width:.9;stroke-linejoin:round;transition:stroke .25s}
 #cow .hl{fill:transparent;transition:fill .25s;pointer-events:none}
-#cow .pc:hover .hl,#cow .pc:focus-visible .hl{fill:rgba(28,26,22,.30)}
-#atelier[data-step="1"] #cow .L-cuir .pc:hover .hl,#atelier[data-step="1"] #cow .L-cuir .pc:focus-visible .hl{fill:rgba(161,45,42,.38)}
-#cow .pc:hover .zone,#cow .pc:focus-visible .zone{stroke:var(--ink);stroke-width:1.1}
+#cow .pc:hover .hl,#cow .pc:focus .hl,#cow .pc:focus-visible .hl{fill:rgba(28,26,22,.30)}
+#atelier[data-step="1"] #cow .L-cuir .pc:hover .hl,#atelier[data-step="1"] #cow .L-cuir .pc:focus .hl,#atelier[data-step="1"] #cow .L-cuir .pc:focus-visible .hl{fill:rgba(161,45,42,.38)}
+#cow .pc:hover .zone,#cow .pc:focus .zone,#cow .pc:focus-visible .zone{stroke:var(--ink);stroke-width:1.1}
 #cow .nm{font:500 15px var(--mono);fill:rgba(28,26,22,.92);paint-order:stroke;stroke:rgba(245,240,230,.9);stroke-width:4.5px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .25s}
 #atelier[data-step="1"] #cow .L-cuir .nm,#atelier[data-step="2"] #cow .L-viande .nm{opacity:1}
 #atelier[data-step="1"] #cow .L-cuir .pc.gone .nm,#atelier[data-step="2"] #cow .L-viande .pc.gone .nm{opacity:0}
-#cow .pc:hover .nm,#cow .pc:focus-visible .nm{opacity:1;fill:var(--iv);stroke:var(--ink)}
+#cow .pc:hover .nm,#cow .pc:focus .nm,#cow .pc:focus-visible .nm{opacity:1;fill:var(--iv);stroke:var(--ink)}
 #cow .L-reste{opacity:0;transition:opacity .8s}
 #cow .L-reste .ring{fill:var(--iv);stroke:var(--ink);stroke-width:.9;transition:transform .3s var(--ease),fill .3s;transform-box:fill-box;transform-origin:center}
 #cow .L-reste .dot{fill:var(--ink);transition:fill .3s}
@@ -182,8 +187,8 @@ L'ATELIER
 #cow .L-reste .rnm{font:500 15px var(--mono);fill:rgba(28,26,22,.92);paint-order:stroke;stroke:rgba(245,240,230,.92);stroke-width:4.5px;transform:translateY(-7px);stroke-linejoin:round;text-anchor:middle;pointer-events:none;opacity:0;transition:opacity .25s}
 #atelier[data-step="3"] #cow .L-reste .rnm{opacity:1}
 #atelier[data-step="3"] #cow .L-reste .pc.gone .rnm{opacity:0}
-#cow .L-reste .pc:hover .ring,#cow .L-reste .pc:focus-visible .ring{fill:var(--ink);transform:scale(1.27)}
-#cow .L-reste .pc:hover .dot,#cow .L-reste .pc:focus-visible .dot{fill:var(--iv)}
+#cow .L-reste .pc:hover .ring,#cow .L-reste .pc:focus .ring,#cow .L-reste .pc:focus-visible .ring{fill:var(--ink);transform:scale(1.27)}
+#cow .L-reste .pc:hover .dot,#cow .L-reste .pc:focus .dot,#cow .L-reste .pc:focus-visible .dot{fill:var(--iv)}
 #cow .pc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #cow .L-reste .pc:focus-visible .ring{stroke:var(--ink);stroke-width:1.6}
 #cow .L-reste .pulse{fill:none;stroke:var(--ink);stroke-width:.7;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s var(--ease) infinite}
@@ -409,6 +414,17 @@ body:not(.unlocked) .back{display:block!important}
 #seqAlt{padding-left:28px;max-width:72ch}
 #seqAlt li{padding:8px 0;font:400 15px/1.7 var(--mono)}
 .ret button{display:none}
+.hero .wrap{min-height:0}
+.charte{color:var(--ink);padding:64px var(--pad)}
+.charte cite{color:var(--gold)}
+.btn{background:none;color:var(--ink);border:1px solid var(--ink)}
+.order{position:static;max-height:none}
+.olist{overflow:visible;max-height:none}
+.back,.foot{background:#fff;color:var(--ink)}
+.back .k,.lot .id,.foot li::marker{color:var(--sang)}
+.back .intro,.lex dd,.count .base,.warn,.ret p+p,.lot li small,.foot,.ref{color:var(--ink2)}
+.lex dt,.lex dd b,.lex dd q,.count .big,.ret p,.lot li a,.lot .open,.foot h2,.foot a,.foot li:target,#seqAlt li{color:var(--ink)}
+.cowlayer{display:none}
 }
 @media(forced-colors:active){
 .btn,.ret button{border:1px solid ButtonText}
@@ -471,14 +487,14 @@ html{scroll-behavior:auto}
   </div>
 </div></section>
 
-<section class="sec" id="atelier" data-step="1" aria-labelledby="h-atelier"><div class="wrap">
+<section class="sec" id="atelier" data-step="1" tabindex="-1" aria-labelledby="h-atelier"><div class="wrap">
   <div class="head">
     <div class="cap gold rv">II — L’atelier</div>
     <div class="rv d1"><h2 id="h-atelier" tabindex="-1">Utilisez<br><em>votre vache.</em></h2><p>Une vache entière vous attend. Choisissez chaque pièce&#8239;: nous nous occupons du reste. Rien ne sera perdu.</p></div>
   </div>
   <div class="desk">
     <div class="bench">
-      <div class="steps" aria-label="Étapes de la commande">
+      <div class="steps" role="group" aria-label="Étapes de la commande">
         <button type="button" data-s="1" aria-current="step" aria-label="Étape 1 sur 3 : le cuir, 0 pièce sur 9"><b>i. Le cuir</b><span id="c1">0/9</span></button>
         <button type="button" data-s="2" disabled aria-label="Étape 2 sur 3 : la viande, 0 pièce sur 29"><b>ii. La viande</b><span id="c2">0/29</span></button>
         <button type="button" data-s="3" disabled aria-label="Étape 3 sur 3 : le reste, 0 pièce sur 11"><b>iii. Le reste</b><span id="c3">0/11</span></button>
@@ -514,9 +530,7 @@ html{scroll-behavior:auto}
   <p>Terminez votre commande pour découvrir comment nous travaillons. Nous n’avons rien à cacher.</p>
   <div class="acts"><a class="btn" href="#atelier">Terminer ma commande <i aria-hidden="true">→</i></a><button type="button" class="lnk" data-refuse>Je ne souhaite pas commander</button></div>
 </section>
-</main>
-
-<div class="tip" id="tip" role="presentation"><b></b><span></span></div>
+<div class="tip" id="tip" aria-hidden="true"><b></b><span></span></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <div class="veil" id="veil" aria-live="assertive"><p id="veilTxt"></p></div>
 
@@ -575,32 +589,32 @@ html{scroll-behavior:auto}
     <article class="lot">
       <div class="id">Lot 01</div><h3>Chair &amp; muscles</h3>
       <ul>
-        <li><a href="https://www.l214.com/communications/20250424-enquete-abattoir-charlieu/" target="_blank" rel="noopener noreferrer">Abattoir de Charlieu (Loire)</a><small>Selon L214 · 2025</small></li>
-        <li><a href="https://www.l214.com/communications/20240724-enquete-abattoir-bigard-venarey/" target="_blank" rel="noopener noreferrer">Bigard, Venarey-les-Laumes</a><small>Selon L214 · 2024</small></li>
+        <li><a href="https://www.l214.com/communications/20250424-enquete-abattoir-charlieu/" target="_blank" rel="noopener noreferrer">Abattoir de Charlieu (Loire)<span class="sr"> (nouvel onglet)</span></a><small>Selon L214 · 2025</small></li>
+        <li><a href="https://www.l214.com/communications/20240724-enquete-abattoir-bigard-venarey/" target="_blank" rel="noopener noreferrer">Bigard, Venarey-les-Laumes<span class="sr"> (nouvel onglet)</span></a><small>Selon L214 · 2024</small></li>
       </ul>
       <a class="open" href="../lot.html?id=01">Ouvrir le lot <i aria-hidden="true">→</i></a>
     </article>
     <article class="lot">
       <div class="id">Lot 02</div><h3>Peau (cuir)</h3>
       <ul>
-        <li><a href="https://www.peta.org/media/news-releases/video-cows-branded-shocked-beaten-leather-car-interiors-shoes-bags-sofas/" target="_blank" rel="noopener noreferrer">Vaches marquées, électrocutées, battues (Brésil)</a><small>Selon PETA · 2016</small></li>
-        <li><a href="https://www.peta.org/media/news-releases/new-video-shows-perilous-grueling-journeys-of-cows-killed-for-leather/" target="_blank" rel="noopener noreferrer">Voyages de vaches exportées pour leur cuir</a><small>Selon PETA · 2020</small></li>
+        <li><a href="https://www.peta.org/media/news-releases/video-cows-branded-shocked-beaten-leather-car-interiors-shoes-bags-sofas/" target="_blank" rel="noopener noreferrer">Vaches marquées, électrocutées, battues (Brésil)<span class="sr"> (nouvel onglet)</span></a><small>Selon PETA · 2016</small></li>
+        <li><a href="https://www.peta.org/media/news-releases/new-video-shows-perilous-grueling-journeys-of-cows-killed-for-leather/" target="_blank" rel="noopener noreferrer">Voyages de vaches exportées pour leur cuir<span class="sr"> (nouvel onglet)</span></a><small>Selon PETA · 2020</small></li>
       </ul>
       <a class="open" href="../lot.html?id=02">Ouvrir le lot <i aria-hidden="true">→</i></a>
     </article>
     <article class="lot">
       <div class="id">Lot 03</div><h3>Os &amp; cartilage</h3>
       <ul>
-        <li><a href="https://www.l214.com/communications/20200220-enquete-veaux-abattoir-sobeval/" target="_blank" rel="noopener noreferrer">Sobeval (Dordogne), abattoir de veaux</a><small>Selon L214 · 2020</small></li>
-        <li><a href="https://www.franceinfo.fr/economie/emploi/metiers/agriculture/video-os-broyes-peau-de-porc-voila-ce-que-cache-la-gelatine-qu-on-trouve-dans-les-bonbons_2843595.html" target="_blank" rel="noopener noreferrer">Ce que cache la gélatine des bonbons</a><small>franceinfo</small></li>
+        <li><a href="https://www.l214.com/communications/20200220-enquete-veaux-abattoir-sobeval/" target="_blank" rel="noopener noreferrer">Sobeval (Dordogne), abattoir de veaux<span class="sr"> (nouvel onglet)</span></a><small>Selon L214 · 2020</small></li>
+        <li><a href="https://www.franceinfo.fr/economie/emploi/metiers/agriculture/video-os-broyes-peau-de-porc-voila-ce-que-cache-la-gelatine-qu-on-trouve-dans-les-bonbons_2843595.html" target="_blank" rel="noopener noreferrer">Ce que cache la gélatine des bonbons<span class="sr"> (nouvel onglet)</span></a><small>franceinfo</small></li>
       </ul>
       <a class="open" href="../lot.html?id=03">Ouvrir le lot <i aria-hidden="true">→</i></a>
     </article>
     <article class="lot">
       <div class="id">Lot 04</div><h3>Tête &amp; cornes</h3>
       <ul>
-        <li><a href="https://www.l214.com/enquetes/2026/abattoir-luxeuil-les-bains/" target="_blank" rel="noopener noreferrer">Luxeuil-les-Bains&#8239;: bovins saignés et suspendus conscients</a><small>Selon L214 · 2026</small></li>
-        <li><a href="https://www.l214.com/wp-content/uploads/2020/02/rapport-abattoir-veaux-sobeval.pdf" target="_blank" rel="noopener noreferrer">Sobeval, rapport complet (PDF, 66&#8239;p.)</a><small>Selon L214 · 2020</small></li>
+        <li><a href="https://www.l214.com/enquetes/2026/abattoir-luxeuil-les-bains/" target="_blank" rel="noopener noreferrer">Luxeuil-les-Bains&#8239;: bovins saignés et suspendus conscients<span class="sr"> (nouvel onglet)</span></a><small>Selon L214 · 2026</small></li>
+        <li><a href="https://www.l214.com/wp-content/uploads/2020/02/rapport-abattoir-veaux-sobeval.pdf" target="_blank" rel="noopener noreferrer">Sobeval, rapport complet (PDF, 66&#8239;p.)<span class="sr"> (nouvel onglet)</span></a><small>Selon L214 · 2020</small></li>
       </ul>
       <a class="open" href="../lot.html?id=04">Ouvrir le lot <i aria-hidden="true">→</i></a>
     </article>
@@ -614,23 +628,25 @@ html{scroll-behavior:auto}
   <button type="button" id="again">Passer une nouvelle commande ↑</button>
 </section>
 
-<footer class="foot"><div class="wrap">
+</div>
+</main>
+<footer class="back foot"><div class="wrap">
   <h2>Sources</h2>
   <div>
     <ol>
-      <li id="s1">Réussir, d’après Agreste&#8239;: <a href="https://waf.myreussir.fr/articles/gros-bovins-coup-darret-la-baisse-des-abattages-en-2024" target="_blank" rel="noopener noreferrer">abattages de gros bovins et de veaux en 2024</a>.</li>
-      <li id="s2">Pleinchamp, d’après l’Institut de l’élevage&#8239;: <a href="https://www.pleinchamp.com/actualite/chez-les-vaches-aussi-les-carrieres-s-allongent-un-peu-mais-trop-peu" target="_blank" rel="noopener noreferrer">âge de fin de vie des vaches laitières (70,9&#8239;mois en 2024)</a>.</li>
-      <li id="s3">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/des-vaches-qui-vieillissent-bien" target="_blank" rel="noopener noreferrer">«&#8239;Des vaches qui vieillissent bien&#8239;»</a>.</li>
-      <li id="s4">Ministère de l’Agriculture&#8239;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">fiche sur l’élevage de vaches laitières</a>.</li>
-      <li id="s5">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/longevite-des-vaches-laitieres-laugmenter-mais-jusquou" target="_blank" rel="noopener noreferrer">«&#8239;Longévité des vaches laitières&#8239;: l’augmenter mais jusqu’où&#8239;?&#8239;»</a>.</li>
-      <li id="s6">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/de-lanimal-au-steak-des-rendements-passes-la-loupe" target="_blank" rel="noopener noreferrer">«&#8239;De l’animal au steak, des rendements passés à la loupe&#8239;»</a>.</li>
-      <li id="s7">FranceAgriMer / Blézat Consulting&#8239;: <a href="https://www.franceagrimer.fr/sites/default/files/rdd/documents/ETU-VIA-2013-%20Valorisation%20du%205%C3%A8%20quartier%20%28version%20longue%29%20-%20Bl%C3%A9zat_2.pdf" target="_blank" rel="noopener noreferrer">étude sur la valorisation du cinquième quartier (2013)</a>.</li>
-      <li id="s8">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/le-cinquieme-quartier-une-source-importante-de-valorisation" target="_blank" rel="noopener noreferrer">«&#8239;Le cinquième quartier, une source importante de valorisation&#8239;»</a>.</li>
-      <li id="s9">Assemblée nationale, question écrite n°&#8239;29320 (XIVe législature)&#8239;: <a href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE29320.pdf" target="_blank" rel="noopener noreferrer">sur le minerai de viande</a>.</li>
-      <li id="s10">Office québécois de la langue française&#8239;: <a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17028891/cinquieme-quartier" target="_blank" rel="noopener noreferrer">définition de «&#8239;cinquième quartier&#8239;»</a>.</li>
-      <li id="s11">Ministère de l’Agriculture, instruction technique 2016-238&#8239;: <a href="https://info.agriculture.gouv.fr/boagri/instruction-2016-238/telechargement" target="_blank" rel="noopener noreferrer">habillage et éviscération des carcasses</a>.</li>
-      <li id="s12">Légifrance, arrêté du 6 août 2013, articles 13 et 23&#8239;: <a href="https://www.legifrance.gouv.fr/loda/id/LEGITEXT000027877856" target="_blank" rel="noopener noreferrer">identification des bovins</a>.</li>
-      <li id="s13">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/en-reproduction-des-vaches-laitieres-il-faut-cibler-ses-efforts-sur-le-taux-dinsemination" target="_blank" rel="noopener noreferrer">«&#8239;En reproduction des vaches laitières, il faut cibler ses efforts sur le taux d’insémination&#8239;»</a>.</li>
+      <li id="s1">Réussir, d’après Agreste&#8239;: <a href="https://waf.myreussir.fr/articles/gros-bovins-coup-darret-la-baisse-des-abattages-en-2024" target="_blank" rel="noopener noreferrer">abattages de gros bovins et de veaux en 2024<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s2">Pleinchamp, d’après l’Institut de l’élevage&#8239;: <a href="https://www.pleinchamp.com/actualite/chez-les-vaches-aussi-les-carrieres-s-allongent-un-peu-mais-trop-peu" target="_blank" rel="noopener noreferrer">âge de fin de vie des vaches laitières (70,9&#8239;mois en 2024)<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s3">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/des-vaches-qui-vieillissent-bien" target="_blank" rel="noopener noreferrer">«&#8239;Des vaches qui vieillissent bien&#8239;»<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s4">Ministère de l’Agriculture&#8239;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">fiche sur l’élevage de vaches laitières<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s5">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/longevite-des-vaches-laitieres-laugmenter-mais-jusquou" target="_blank" rel="noopener noreferrer">«&#8239;Longévité des vaches laitières&#8239;: l’augmenter mais jusqu’où&#8239;?&#8239;»<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s6">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/de-lanimal-au-steak-des-rendements-passes-la-loupe" target="_blank" rel="noopener noreferrer">«&#8239;De l’animal au steak, des rendements passés à la loupe&#8239;»<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s7">FranceAgriMer / Blézat Consulting&#8239;: <a href="https://www.franceagrimer.fr/sites/default/files/rdd/documents/ETU-VIA-2013-%20Valorisation%20du%205%C3%A8%20quartier%20%28version%20longue%29%20-%20Bl%C3%A9zat_2.pdf" target="_blank" rel="noopener noreferrer">étude sur la valorisation du cinquième quartier (2013)<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s8">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/le-cinquieme-quartier-une-source-importante-de-valorisation" target="_blank" rel="noopener noreferrer">«&#8239;Le cinquième quartier, une source importante de valorisation&#8239;»<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s9">Assemblée nationale, question écrite n°&#8239;29320 (XIVe législature)&#8239;: <a href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE29320.pdf" target="_blank" rel="noopener noreferrer">sur le minerai de viande<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s10">Office québécois de la langue française&#8239;: <a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17028891/cinquieme-quartier" target="_blank" rel="noopener noreferrer">définition de «&#8239;cinquième quartier&#8239;»<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s11">Ministère de l’Agriculture, instruction technique 2016-238&#8239;: <a href="https://info.agriculture.gouv.fr/boagri/instruction-2016-238/telechargement" target="_blank" rel="noopener noreferrer">habillage et éviscération des carcasses<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s12">Légifrance, arrêté du 6 août 2013, articles 13 et 23&#8239;: <a href="https://www.legifrance.gouv.fr/loda/id/LEGITEXT000027877856" target="_blank" rel="noopener noreferrer">identification des bovins<span class="sr"> (nouvel onglet)</span></a>.</li>
+      <li id="s13">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/en-reproduction-des-vaches-laitieres-il-faut-cibler-ses-efforts-sur-le-taux-dinsemination" target="_blank" rel="noopener noreferrer">«&#8239;En reproduction des vaches laitières, il faut cibler ses efforts sur le taux d’insémination&#8239;»<span class="sr"> (nouvel onglet)</span></a>.</li>
     </ol>
     <div class="cred">
       <p>Chuchote™ est une marque fictive. Ce site ne contient aucune image ni vidéo d’abattage. Sources consultées le 18/12/2026.</p>
@@ -640,7 +656,6 @@ html{scroll-behavior:auto}
     </div>
   </div>
 </div></footer>
-</div>
 
 <script>
 (function(){
@@ -718,6 +733,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>1-Math.pow(1-t,3);
 const pad=n=>String(n).padStart(2,"0");
 const plain=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent};
+const foc=el=>{if(!el)return;try{el.focus({preventScroll:true})}catch(e){el.focus()}};
 
 const hasIO="IntersectionObserver" in window;
 const io=hasIO?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.14,rootMargin:"0px 0px -6% 0px"}):null;
@@ -783,7 +799,7 @@ $$("#atelier .cowphoto,#atelier .cowlayer").forEach(img=>{if(!img.dataset.jpg&&i
 function alignOrder(){const o=$("#order"),st=$(".cowstage"),dk=$(".desk");if(!o||!st||!dk)return;
   if(innerWidth<=1060){o.style.marginTop="0px";return}
   o.style.marginTop=Math.max(0,Math.round(st.getBoundingClientRect().top-dk.getBoundingClientRect().top))+"px"}
-addEventListener("resize",alignOrder);
+let alT=false;addEventListener("resize",()=>{if(alT)return;alT=true;requestAnimationFrame(()=>{alT=false;alignOrder()})});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignOrder);
 function setStep(s){
   step=s;at.dataset.step=s;
@@ -825,9 +841,9 @@ function take(p,{quiet=false}={}){
   li.innerHTML=`<span class="no">${pad(count)}</span><b></b><span class="to"></span><span class="bf"></span>`;
   li.querySelector("b").textContent=p.n;li.querySelector(".to").textContent="→ "+p.to;li.querySelector(".bf").textContent=plain(bf);
   olist.prepend(li);
-  if(avaitFocus&&per[p.l]<size[p.l]){const nx=pieces.find(q=>q.l===p.l&&!q.taken);if(nx)nx.g.focus({preventScroll:true})}
+  if(avaitFocus&&per[p.l]<size[p.l]){const nx=pieces.find(q=>q.l===p.l&&!q.taken);if(nx)foc(nx.g)}
   if(!quiet)flashDark(at01(FRAMES.flash[0]+clamp(total/100)*(FRAMES.flash[1]-FRAMES.flash[0])));
-  if(per[p.l]===size[p.l]){const g0=gen;setTimeout(()=>{if(g0!==gen||step!==p.l)return;const wasCow=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#cow");setStep(p.l+1);if(p.l===3)complete();else if(wasCow&&!document.body.classList.contains("unlocked"))$("#all").focus({preventScroll:true})},quiet?350:900)}}
+  if(per[p.l]===size[p.l]){const g0=gen;setTimeout(()=>{if(g0!==gen||step!==p.l)return;const wasCow=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#cow");setStep(p.l+1);if(p.l===3)complete();else if(wasCow&&!document.body.classList.contains("unlocked"))foc($("#all"))},quiet?350:900)}}
 
 pieces.forEach(p=>{
   p.g.setAttribute("role","button");p.g.setAttribute("aria-label",`${p.n}. ${p.to}`);
@@ -845,14 +861,14 @@ function hideTip(){tip.classList.remove("on")}
 const allBtn=$("#all");
 allBtn.addEventListener("click",()=>{if(allBtn.disabled)return;const s=step,g0=gen;
   const list=pieces.filter(p=>p.l===s&&!p.taken);if(!list.length)return;
-  allBtn.disabled=true;
+  allBtn.disabled=true;olist.setAttribute("aria-live","off");
   list.forEach((p,i)=>setTimeout(()=>{if(g0===gen)take(p,{quiet:i<list.length-1})},reduced?0:i*70));
-  setTimeout(()=>{if(g0!==gen)return;allBtn.disabled=false;
+  setTimeout(()=>{if(g0!==gen)return;allBtn.disabled=false;olist.setAttribute("aria-live","polite");
     if(step===s&&per[s]===size[s]){setStep(s+1);if(s===3)complete()}},
     reduced?400:list.length*70+750)});
 $$(".steps button").forEach(b=>b.addEventListener("click",()=>{if(!b.disabled)document.getElementById("atelier").scrollIntoView({behavior:reduced?"auto":"smooth"})}));
 
-function complete(){order.classList.add("complete");if(!document.body.classList.contains("unlocked"))$("#go").focus({preventScroll:true})}
+function complete(){order.classList.add("complete");if(!document.body.classList.contains("unlocked"))foc($("#go"))}
 
 /* pastille « ma commande » : visible dans le paradis, au-delà du héros */
 const pill=$("#pill");let heroVu=true,arriereVu=false;
@@ -873,9 +889,9 @@ function unlock(refused){
   try{history.replaceState(null,"","#coulisses")}catch(e){}
   const nc=$("#navCoul");if(nc)nc.href="#enfer";
   veilTxt.innerHTML=refused?"Vous pouvez refuser.<br><span class=\"r\">Elle, non.</span>":"Voici ce que<br>vous avez commandé.";
-  veil.classList.add("on");if(!sobre)warm(1,FRAMES.n);const g0=gen;
+  veil.classList.add("on");if(document.fonts&&document.fonts.load){document.fonts.load('600 44px Inter');document.fonts.load('400 15px Plex');document.fonts.load('500 11px Plex')}if(!sobre)warm(1,FRAMES.n);const g0=gen;
   setTimeout(()=>{unlocking=false;if(g0!==gen)return;document.body.classList.add("unlocked");majPill();resizeFilm();
-    document.getElementById("enfer").scrollIntoView({behavior:"auto"});document.getElementById("enfer").focus({preventScroll:true});const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content="#0a0908";draw(1);
+    document.getElementById("enfer").scrollIntoView({behavior:"auto"});foc(document.getElementById("enfer"));const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content="#0a0908";draw(1);
     setTimeout(()=>veil.classList.remove("on"),reduced?400:1200)},reduced?300:950)}
 $("#go").addEventListener("click",()=>unlock(false));
 $$("[data-refuse]").forEach(b=>b.addEventListener("click",()=>unlock(true)));
@@ -899,10 +915,11 @@ function draw(i){
   const w=im.naturalWidth*s,h=im.naturalHeight*s,bg=edge(im);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
   screen.style.backgroundColor=bg}
 /* couleur du fond de l'image (coin haut gauche) : la scène se prolonge jusqu'aux bords */
-const probe=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
-function edge(im){if(im._bg)return im._bg;probe.canvas.width=4;probe.canvas.height=4;probe.drawImage(im,0,0,im.naturalWidth*.02,im.naturalHeight*.02,0,0,4,4);
+const probe=(()=>{try{return document.createElement("canvas").getContext("2d",{willReadFrequently:true})}catch(e){return null}})();
+function edge(im){if(im._bg)return im._bg;if(!probe)return im._bg="#0a0908";
+  try{probe.canvas.width=4;probe.canvas.height=4;probe.drawImage(im,0,0,im.naturalWidth*.02,im.naturalHeight*.02,0,0,4,4);
   const d=probe.getImageData(0,0,4,4).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
-  return im._bg=`rgb(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)})`}
+  return im._bg=`rgb(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)})`}catch(e){return im._bg="#0a0908"}}
 function caption(i){
   const f=(i-1)/Math.max(1,FRAMES.n-1),c=CAPTIONS.findIndex(c=>f>=c.a&&f<c.b);if(c===capCur)return;capCur=c;
   const capBox=capT.parentNode;capBox.classList.add("fade");clearTimeout(caption._t);
@@ -955,10 +972,10 @@ $("#again").addEventListener("click",()=>{
     total=0;count=0;per[1]=per[2]=per[3]=0;
     [1,2,3].forEach(k=>$("#c"+k).textContent=`0/${size[k]}`);
     $("#opct").textContent=0;$("#pillPct").textContent=0;$("#obar").style.transform="scaleX(0)";$("#obarwrap").setAttribute("aria-valuenow",0);
-    olist.innerHTML="";$("#empty").hidden=false;order.classList.remove("complete");
+    olist.innerHTML="";$("#empty").hidden=false;order.classList.remove("complete");allBtn.disabled=false;olist.setAttribute("aria-live","polite");
     try{sessionStorage.removeItem("chuchote-coulisses")}catch(e){}
     zoomManuel=false;if(typeof setZoom==="function")setZoom(false);setStep(1);document.body.classList.remove("unlocked");arriereVu=false;majPill();const nc=$("#navCoul");if(nc)nc.href="#coulisses";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}cur=0;capCur=-1;lastLight=0;frame._f=undefined;fno.textContent=`001 / ${String(FRAMES.n).padStart(3,"0")}`;capK.textContent="";capT.innerHTML="";clearTimeout(caption._t);capT.parentNode.classList.remove("fade");
-    document.getElementById("atelier").scrollIntoView({behavior:"auto"});document.getElementById("h-atelier").focus({preventScroll:true});const tm2=document.querySelector('meta[name="theme-color"]');if(tm2)tm2.content="#f5f0e6";
+    document.getElementById("atelier").scrollIntoView({behavior:"auto"});foc(document.getElementById("h-atelier"));const tm2=document.querySelector('meta[name="theme-color"]');if(tm2)tm2.content="#f5f0e6";
     setTimeout(()=>veil.classList.remove("on"),reduced?300:800)},reduced?300:850)});
 
 /* zoom tactile de la vache (mobile) : cibles plus grandes, défilement latéral.
