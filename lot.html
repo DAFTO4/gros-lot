@@ -11,6 +11,7 @@
   <link rel="icon" href="epluche/icone-180.png">
   <link rel="apple-touch-icon" href="epluche/icone-180.png">
   <link rel="preload" href="epluche/fonts/garamond-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="epluche/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face{font-family:"Garamond EB";src:url(epluche/fonts/garamond-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
     @font-face{font-family:"Garamond EB";src:url(epluche/fonts/garamond-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -163,29 +164,6 @@
       color: var(--os);
     }
 
-    .vid {
-      display: none;
-      margin: 40px 0;
-    }
-
-    .vid.open {
-      display: block;
-    }
-
-    video {
-      width: 100%;
-      display: block;
-      background: #000;
-      border: 1px solid var(--line);
-    }
-
-    .file-hint {
-      margin-top: 12px;
-      font-size: 11px;
-      color: var(--os-dim);
-      text-align: center;
-    }
-
     .dos{display:none;margin:40px 0}
     .dos.open{display:block;animation:lever .9s cubic-bezier(.2,.7,.2,1) both}
     @keyframes lever{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -196,11 +174,11 @@
     .col h2{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--os-dim);margin-bottom:18px}
     .src{display:block;padding:16px 0;min-height:44px;border-top:1px solid var(--line);color:var(--os);text-decoration:none}
     .src b{display:block;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.3;margin-bottom:6px}
-    .src small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--os-dim);line-height:1.6}
+    .src small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--os-dim);line-height:1.6}
     a.src:hover b{text-decoration:underline}
     .src.todo{border-top:1px dashed var(--line)}
-    .doc{margin-top:28px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--os-dim);letter-spacing:.04em}
-    .doc a{color:var(--os-dim);display:inline-block;padding:6px 0}
+    .doc{margin-top:28px;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--os-dim);letter-spacing:.04em}
+    .doc a{color:var(--os-dim);display:inline-flex;align-items:center;min-height:44px;padding:10px 0}
     @media(max-width:720px){.cols{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--line)}main{padding:0 20px 72px}.gate{margin:36px auto}}
     .ns-lot{margin:56px 0}.ns-lot h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin:0 0 8px}
     .ns-lot .sub{margin:0 0 24px}
@@ -213,7 +191,7 @@
     <p class="mark">Chuchote<sup>™</sup></p>
 
     <nav class="lots" aria-label="Pièces périphériques">
-      <a href="epluche/#coulisses">← Les coulisses</a>
+      <a href="epluche/#dossiers">← Les coulisses</a>
       <a href="lot.html?id=01" data-lot="01">01. Chair</a>
       <a href="lot.html?id=02" data-lot="02">02. Peau</a>
       <a href="lot.html?id=03" data-lot="03">03. Os</a>
@@ -273,7 +251,7 @@
         <p class="sub">Derniers éléments traités dans la chaîne d&#x27;abattage.</p>
         <div class="cols">
           <div class="col"><h2>Ce qui se passe</h2><a class="src" href="https://www.l214.com/enquetes/2026/abattoir-luxeuil-les-bains/" target="_blank" rel="noopener noreferrer"><b>Abattoir de Luxeuil-les-Bains — bovins saignés et suspendus conscients, selon L214</b><small>L214 · 2026</small></a><a class="src" href="https://www.l214.com/wp-content/uploads/2020/02/rapport-abattoir-veaux-sobeval.pdf" target="_blank" rel="noopener noreferrer"><b>Sobeval — rapport complet (PDF, 66 p.)</b><small>L214 · 2020</small></a></div>
-          <div class="col"><h2>Ce qu'on en fait</h2><a class="src" href="https://www.peigne-en-corne.com/" target="_blank" rel="noopener noreferrer"><b>Peigne en corne de bœuf, double denture</b><small>peigne-en-corne.com</small></a><a class="src" href="https://www.drogueriemetz.fr/product/peigne-en-corne-veritable/" target="_blank" rel="noopener noreferrer"><b>Peigne en corne véritable, fait main (Ariège)</b><small>Droguerie Metz</small></a><a class="src" href="https://lamaisondecommerce.com/collection/couteau-de-poche-de-berger-a-manche-en-corne" target="_blank" rel="noopener noreferrer"><b>Couteau de berger, manche en corne de bœuf</b><small>La Maison de Commerce</small></a></div>
+          <div class="col"><h2>Ce qu'on en fait</h2><a class="src" href="https://www.peigne-en-corne.com/" target="_blank" rel="noopener noreferrer"><b>Peigne en corne de bœuf, double denture</b><small>peigne-en-corne.com</small></a><a class="src" href="https://www.drogueriemetz.fr/product/peigne-en-corne-veritable/" target="_blank" rel="noopener noreferrer"><b>Peigne en corne véritable, fait main (Ariège)</b><small>Droguerie Metz</small></a><a class="src" href="https://lamaisondecommerce.com/collections/coutellerie" target="_blank" rel="noopener noreferrer"><b>Couteau de berger, manche en corne de bœuf</b><small>La Maison de Commerce</small></a></div>
         </div>
       </section>
       <p class="doc">Documentation : liens externes, aucun contenu copié ni hébergé ici. Les descriptions viennent des organisations citées et n'ont pas été vérifiées de façon indépendante. Consulté le 16/12/2026. Référence formelle : Christien Meindertsma, <a href="https://christienmeindertsma.com/PIG-05049" rel="noopener" target="_blank">PIG 05049</a> (2007).</p>
@@ -306,7 +284,7 @@
                 R("L214","Sobeval — rapport complet (PDF, 66 p.)","2020","https://www.l214.com/wp-content/uploads/2020/02/rapport-abattoir-veaux-sobeval.pdf","")],
           prod:[T("peigne-en-corne.com","Peigne en corne de bœuf, double denture","https://www.peigne-en-corne.com/",""),
                 T("Droguerie Metz","Peigne en corne véritable, fait main (Ariège)","https://www.drogueriemetz.fr/product/peigne-en-corne-veritable/",""),
-                T("La Maison de Commerce","Couteau de berger, manche en corne de bœuf","https://lamaisondecommerce.com/collection/couteau-de-poche-de-berger-a-manche-en-corne","")]}
+                T("La Maison de Commerce","Couteau de berger, manche en corne de bœuf","https://lamaisondecommerce.com/collections/coutellerie","")]}
       };
       const card=(x,real)=>{
         if(x.todo){const d=document.createElement("div");d.className="src todo";d.innerHTML="<b>Pièce en attente de documentation</b><small>Dossier en cours de constitution.</small>";return d}
@@ -316,6 +294,7 @@
 
       const params = new URLSearchParams(window.location.search);
       const id = lots[params.get("id")] ? params.get("id") : "01";
+      if (params.get("id") !== id) { try { history.replaceState(null, "", "lot.html?id=" + id); } catch (e) {} }
       const current = lots[id];
 
       document.title = `(Chut !) — ${current.label}`;

@@ -54,7 +54,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--iv);-webkit-tap-highlight-color:transparent;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:16px;top:16px;transform:translateY(-80px);z-index:100;background:var(--ink);color:var(--iv);padding:14px 20px;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;transition:transform .25s var(--ease)}
@@ -72,6 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mark{min-height:44px}
 #all:disabled{opacity:.45;cursor:default}
 .steps button:disabled{opacity:.55}
+.steps button.done:disabled{opacity:1;cursor:default}
 .steps button:not(:disabled):hover{color:var(--ink)}
 .btn i{font-style:normal;transition:transform .4s var(--ease)}
 .btn:hover i{transform:translateX(6px)}
@@ -259,8 +260,8 @@ L'ENFER
 .film .cap2 p{margin-top:10px;font:400 clamp(16px,1.5vw,21px)/1.55 var(--mono);color:var(--os)}
 .film .cap2.fade{opacity:0}
 .film .prog{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--sangc);transform:scaleX(var(--f,0));transform-origin:left}
-.back :focus-visible{outline:1px solid var(--os);outline-offset:4px}
-.ref{font:500 11px/1 var(--mono);vertical-align:super;margin:-16px -6px -16px -4px;padding:16px 10px;color:var(--osd);border-bottom:1px solid currentColor}
+.back :focus-visible{outline:2px solid var(--os);outline-offset:3px}
+.ref{font:500 11px/1 var(--mono);vertical-align:super;margin:-16px -8px -16px -6px;padding:16px 12px;color:var(--osd);border-bottom:1px solid currentColor}
 .ref:hover{color:var(--os)}
 
 .back .sec{border-top:1px solid var(--line)}
@@ -270,7 +271,7 @@ L'ENFER
 .bhead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--pad);margin-bottom:clamp(48px,6vw,80px)}
 .count{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--pad);align-items:start}
 .count>div:first-child{padding-top:24px}
-.count .big{font:600 clamp(120px,19vw,300px)/.8 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--os)}
+.count .big{font:600 clamp(96px,19vw,300px)/.8 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--os)}
 .count .lbl{margin-top:32px;font:400 clamp(18px,1.6vw,22px)/1.5 var(--mono);max-width:34ch}
 .count .base{margin-top:24px;color:var(--osd);font-size:13px;line-height:1.7;max-width:56ch}
 .ticks{margin-top:64px;display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
@@ -313,7 +314,7 @@ L'ENFER
 .foot ol{padding-left:28px}
 .foot li{padding:4px 0}
 .foot li::marker{color:var(--sangc);font-variant-numeric:tabular-nums}
-.foot a{color:var(--os);border-bottom:1px solid var(--line);word-break:break-word}
+.foot a{color:var(--os);border-bottom:1px solid var(--line);word-break:break-word;display:inline-block;padding:8px 0}
 .foot a:hover{border-color:var(--osd)}
 .foot li:target{color:var(--os)}
 .foot .cred{margin-top:32px}
@@ -354,7 +355,7 @@ RESPONSIVE · MOUVEMENT RÉDUIT
 .top .wrap{height:64px}
 .mark b{font-size:24px}
 .hero .wrap{padding-top:36px;padding-bottom:56px}
-.hero h1{font-size:clamp(60px,17.5vw,84px);margin-top:24px}
+.hero h1{font-size:clamp(54px,17.5vw,84px);margin-top:24px}
 .hero .lead{margin-top:24px;font-size:16px}
 .hero .btn{margin-top:32px;width:100%;justify-content:center;padding:20px 28px}
 .seal{width:min(62%,260px);margin-top:8px}
@@ -388,12 +389,38 @@ RESPONSIVE · MOUVEMENT RÉDUIT
 .film .cap2 p{font-size:15px;margin-top:6px}
 .order{max-height:none}
 }
+@media(max-width:560px){
+.say .btn{white-space:normal;text-align:center;letter-spacing:.16em;line-height:1.35}
+.steps button{min-width:0}
+.steps button b{font-size:16px;overflow-wrap:break-word}
+}
+@media(max-height:700px) and (min-width:1061px){
+.order{max-height:calc(100svh - 120px)}
+.olist{min-height:72px}
+}
+@media print{
+.rv{opacity:1!important;transform:none!important;transition:none}
+.skip,.pill,.tip,.flash,.veil,.curtain,.zoom,#all,[data-refuse]{display:none!important}
+body:not(.unlocked) .back{display:block!important}
+#enfer{height:auto!important}
+.film{display:none!important}
+#enfer .sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:48px var(--pad)}
+#enfer .sr h2{font:600 40px/1 var(--sans);letter-spacing:-.03em;margin:0 0 32px}
+#seqAlt{padding-left:28px;max-width:72ch}
+#seqAlt li{padding:8px 0;font:400 15px/1.7 var(--mono)}
+.ret button{display:none}
+}
+@media(forced-colors:active){
+.btn,.ret button{border:1px solid ButtonText}
+#cow .zone{stroke:CanvasText}
+.pill{border:1px solid CanvasText}
+}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .rv{opacity:1;transform:none;transition:none}
 .seal .ring,.lex dt::after,.ticks i,.olist li,#cow .pc,.veil{transition:none;animation:none}
 .seal .rot,#cow .L-reste .pulse{animation:none}
-.btn,.btn i,.lnk,.steps button,.lot::before,.lot .open i,.bar i,.tip,.flash,.film .cap2,.ret button,.top nav a,.screen,#cow .hl,#cow .L-reste,#cow .L-reste .ring,#cow .nm,#cow .L-reste .rnm,.cowlayer,.pill,.skip{transition:none}
+.btn,.btn i,.lnk,.steps button,.lot::before,.lot .open i,.lot li a,.foot a,.ref,.bar i,.tip,.flash,.film .cap2,.ret button,.top nav a,.screen,#cow .hl,#cow .zone,#cow .L-reste,#cow .L-reste .ring,#cow .L-reste .dot,#cow .nm,#cow .L-reste .rnm,#cow .erase,#cow .silhouette,.cowlayer,.pill,.skip,.zoom{transition:none}
 }
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.back{display:block!important}.curtain{display:none!important}.pill{display:none}#enfer{height:auto!important}.film{display:none}#enfer .sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:clamp(48px,8vw,96px) var(--pad)}#enfer .sr h2{font:600 clamp(32px,4vw,56px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 32px}#seqAlt{padding-left:28px;max-width:72ch}#seqAlt li{padding:8px 0;font:400 15px/1.7 var(--mono);color:var(--osd)}.ret button{display:none}</style></noscript>
@@ -409,7 +436,7 @@ html{scroll-behavior:auto}
     <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1.5c2.5 0 4 1.6 4 3.6v1.2c3.4.9 5.5 3.2 5.5 6.9v11.6c0 2.6-2 4.7-4.6 4.7H6.1c-2.6 0-4.6-2.1-4.6-4.7V13.2c0-3.7 2.1-6 5.5-6.9V5.1c0-2 1.5-3.6 4-3.6Z" fill="none" stroke="#7d6234" stroke-width="1"/><circle cx="11" cy="5" r="1.6" fill="none" stroke="#7d6234" stroke-width="1"/><path d="M6 17.5h10M6 20.5h10M6 23.5h6" stroke="#7d6234" stroke-width=".8"/></svg>
     <b>Chuchote<sup>™</sup></b>
   </a>
-  <nav aria-label="Navigation"><a href="#engagements">Nos engagements</a><a href="#atelier">L’atelier</a><a href="#coulisses">Les coulisses</a></nav>
+  <nav aria-label="Navigation"><a href="#engagements">Nos engagements</a><a href="#atelier">L’atelier</a><a id="navCoul" href="#coulisses">Les coulisses</a></nav>
 </div></header>
 <a class="pill off" id="pill" href="#atelier">Ma commande <b><span id="pillPct">0</span>&#8239;%</b></a>
 
@@ -539,7 +566,7 @@ html{scroll-behavior:auto}
   </dl>
 </div></section>
 
-<section class="sec" aria-labelledby="h-dos"><div class="wrap">
+<section class="sec" id="dossiers" aria-labelledby="h-dos"><div class="wrap">
   <div class="bhead">
     <div class="k">Les dossiers</div>
     <div><h2 id="h-dos">Ce que la carte<br>ne montre pas.</h2><p class="intro">Ce que des enquêtes ont filmé dans des abattoirs. Aucune image n’est reproduite ici&#8239;: chaque lien mène à sa source.</p></div>
@@ -591,19 +618,19 @@ html{scroll-behavior:auto}
   <h2>Sources</h2>
   <div>
     <ol>
-      <li id="s1">Réussir, d’après Agreste&#8239;: <a href="https://www.reussir.fr/lesmarches/gros-bovins-coup-darret-la-baisse-des-abattages-en-2024" target="_blank" rel="noopener noreferrer">abattages de gros bovins et de veaux en 2024</a>.</li>
+      <li id="s1">Réussir, d’après Agreste&#8239;: <a href="https://waf.myreussir.fr/articles/gros-bovins-coup-darret-la-baisse-des-abattages-en-2024" target="_blank" rel="noopener noreferrer">abattages de gros bovins et de veaux en 2024</a>.</li>
       <li id="s2">Pleinchamp, d’après l’Institut de l’élevage&#8239;: <a href="https://www.pleinchamp.com/actualite/chez-les-vaches-aussi-les-carrieres-s-allongent-un-peu-mais-trop-peu" target="_blank" rel="noopener noreferrer">âge de fin de vie des vaches laitières (70,9&#8239;mois en 2024)</a>.</li>
-      <li id="s3">Réussir&#8239;: <a href="https://www.reussir.fr/articles/des-vaches-qui-vieillissent-bien" target="_blank" rel="noopener noreferrer">«&#8239;Des vaches qui vieillissent bien&#8239;»</a>.</li>
+      <li id="s3">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/des-vaches-qui-vieillissent-bien" target="_blank" rel="noopener noreferrer">«&#8239;Des vaches qui vieillissent bien&#8239;»</a>.</li>
       <li id="s4">Ministère de l’Agriculture&#8239;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">fiche sur l’élevage de vaches laitières</a>.</li>
-      <li id="s5">Réussir&#8239;: <a href="https://www.reussir.fr/lait/longevite-des-vaches-laitieres-laugmenter-mais-jusquou" target="_blank" rel="noopener noreferrer">«&#8239;Longévité des vaches laitières&#8239;: l’augmenter mais jusqu’où&#8239;?&#8239;»</a>.</li>
-      <li id="s6">Réussir&#8239;: <a href="https://www.reussir.fr/de-lanimal-au-steak-des-rendements-passes-la-loupe" target="_blank" rel="noopener noreferrer">«&#8239;De l’animal au steak, des rendements passés à la loupe&#8239;»</a>.</li>
+      <li id="s5">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/longevite-des-vaches-laitieres-laugmenter-mais-jusquou" target="_blank" rel="noopener noreferrer">«&#8239;Longévité des vaches laitières&#8239;: l’augmenter mais jusqu’où&#8239;?&#8239;»</a>.</li>
+      <li id="s6">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/de-lanimal-au-steak-des-rendements-passes-la-loupe" target="_blank" rel="noopener noreferrer">«&#8239;De l’animal au steak, des rendements passés à la loupe&#8239;»</a>.</li>
       <li id="s7">FranceAgriMer / Blézat Consulting&#8239;: <a href="https://www.franceagrimer.fr/sites/default/files/rdd/documents/ETU-VIA-2013-%20Valorisation%20du%205%C3%A8%20quartier%20%28version%20longue%29%20-%20Bl%C3%A9zat_2.pdf" target="_blank" rel="noopener noreferrer">étude sur la valorisation du cinquième quartier (2013)</a>.</li>
-      <li id="s8">Réussir&#8239;: <a href="https://www.reussir.fr/bovins-viande/le-cinquieme-quartier-une-source-importante-de-valorisation" target="_blank" rel="noopener noreferrer">«&#8239;Le cinquième quartier, une source importante de valorisation&#8239;»</a>.</li>
+      <li id="s8">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/le-cinquieme-quartier-une-source-importante-de-valorisation" target="_blank" rel="noopener noreferrer">«&#8239;Le cinquième quartier, une source importante de valorisation&#8239;»</a>.</li>
       <li id="s9">Assemblée nationale, question écrite n°&#8239;29320 (XIVe législature)&#8239;: <a href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE29320.pdf" target="_blank" rel="noopener noreferrer">sur le minerai de viande</a>.</li>
       <li id="s10">Office québécois de la langue française&#8239;: <a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17028891/cinquieme-quartier" target="_blank" rel="noopener noreferrer">définition de «&#8239;cinquième quartier&#8239;»</a>.</li>
       <li id="s11">Ministère de l’Agriculture, instruction technique 2016-238&#8239;: <a href="https://info.agriculture.gouv.fr/boagri/instruction-2016-238/telechargement" target="_blank" rel="noopener noreferrer">habillage et éviscération des carcasses</a>.</li>
       <li id="s12">Légifrance, arrêté du 6 août 2013, articles 13 et 23&#8239;: <a href="https://www.legifrance.gouv.fr/loda/id/LEGITEXT000027877856" target="_blank" rel="noopener noreferrer">identification des bovins</a>.</li>
-      <li id="s13">Réussir&#8239;: <a href="https://www.reussir.fr/lait/en-reproduction-des-vaches-laitieres-il-faut-cibler-ses-efforts-sur-le-taux-dinsemination" target="_blank" rel="noopener noreferrer">«&#8239;En reproduction des vaches laitières, il faut cibler ses efforts sur le taux d’insémination&#8239;»</a>.</li>
+      <li id="s13">Réussir&#8239;: <a href="https://waf.myreussir.fr/articles/en-reproduction-des-vaches-laitieres-il-faut-cibler-ses-efforts-sur-le-taux-dinsemination" target="_blank" rel="noopener noreferrer">«&#8239;En reproduction des vaches laitières, il faut cibler ses efforts sur le taux d’insémination&#8239;»</a>.</li>
     </ol>
     <div class="cred">
       <p>Chuchote™ est une marque fictive. Ce site ne contient aucune image ni vidéo d’abattage. Sources consultées le 18/12/2026.</p>
@@ -692,14 +719,17 @@ const ease=t=>1-Math.pow(1-t,3);
 const pad=n=>String(n).padStart(2,"0");
 const plain=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent};
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.14,rootMargin:"0px 0px -6% 0px"});
-$$(".rv,.lex .rw").forEach(e=>io.observe(e));
+const hasIO="IntersectionObserver" in window;
+const io=hasIO?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.14,rootMargin:"0px 0px -6% 0px"}):null;
+$$(".rv,.lex .rw").forEach(e=>{if(io)io.observe(e);else e.classList.add("in")});
 
 const seal=$("#seal"),pct=$("#pct");
+if(hasIO){
 new IntersectionObserver(es=>es.forEach(e=>{const r=seal.querySelector(".rot");if(r)r.style.animationPlayState=e.isIntersecting?"running":"paused"}),{threshold:0}).observe(seal);
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();seal.classList.add("in");
   if(reduced){pct.textContent="100";return}
   const t0=performance.now();(function f(t){const p=clamp((t-t0)/2600);pct.textContent=Math.round(100*ease(p));if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.35}).observe(seal);
+}else{seal.classList.add("in");pct.textContent="100"}
 
 /* ==================================================================
    IMAGES DE LA SÉQUENCE (chargées à la demande)
@@ -715,7 +745,7 @@ const at01=f=>1+Math.round(clamp(f)*(FRAMES.n-1));   // part de la séquence →
    en mode économie de données ou connexion très lente : l'arrivée par QR
    doit rester légère tant que le visiteur n'a pas commencé. */
 const sobre=(()=>{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||"")))})();
-if(!sobre)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();
+if(!sobre&&hasIO)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();
   warm(at01(FRAMES.flash[0]),Math.min(FRAMES.n,at01(FRAMES.flash[0])+2))}}),{rootMargin:"600px 0px"}).observe($("#atelier"));
 
 /* ==================================================================
@@ -737,15 +767,17 @@ function flashLight(txt){
    ================================================================== */
 const at=$("#atelier"),cow=$("#cow"),tip=$("#tip"),olist=$("#olist"),order=$("#order");
 const pieces=$$("#cow .pc").map(g=>({g,l:+g.dataset.l,n:g.dataset.n,to:g.dataset.to,w:+g.dataset.w}));
-let step=1,total=0,count=0;
+let step=1,total=0,count=0,gen=0;
 const per={1:0,2:0,3:0},size={1:0,2:0,3:0};
 pieces.forEach(p=>size[p.l]++);
 
 const STEPNOM={1:"le cuir",2:"la viande",3:"le reste"};
 function labelSteps(){$$(".steps button").forEach(b=>{const k=+b.dataset.s;
   b.setAttribute("aria-label",`Étape ${k} sur 3 : ${STEPNOM[k]}, ${per[k]} pièce${per[k]>1?"s":""} sur ${size[k]}`)})}
-function chargeCarte(nom){$$("#atelier .cowlayer."+nom).forEach(img=>{if(img.dataset.src){const src=img.parentNode.querySelector("source");if(src&&src.dataset.srcset){src.srcset=src.dataset.srcset;delete src.dataset.srcset}img.srcset=img.dataset.srcset;img.src=img.dataset.src;delete img.dataset.src;if(img.decode)img.decode().catch(()=>{})}})}
-$$("#atelier .cowphoto,#atelier .cowlayer").forEach(img=>img.addEventListener("error",()=>{const src=img.parentNode.querySelector("source");if(src&&src.type==="image/webp"){src.remove();if(img.dataset.src)img.src=img.dataset.src;else if(img.src.endsWith(".webp"))img.src=img.src.replace(/\.webp$/,".jpg")}},{once:true}));
+function chargeCarte(nom){$$("#atelier .cowlayer."+nom).forEach(img=>{if(img.dataset.src){img.dataset.jpg=img.dataset.src;const src=img.parentNode.querySelector("source");if(src&&src.dataset.srcset){src.srcset=src.dataset.srcset;delete src.dataset.srcset}img.srcset=img.dataset.srcset;img.src=img.dataset.src;delete img.dataset.src;if(img.decode)img.decode().catch(()=>{})}})}
+$$("#atelier .cowphoto,#atelier .cowlayer").forEach(img=>{if(!img.dataset.jpg&&img.getAttribute("src"))img.dataset.jpg=img.getAttribute("src");
+  img.addEventListener("error",()=>{const src=img.parentNode.querySelector("source");if(src&&src.type==="image/webp")src.remove();
+    const jpg=img.dataset.jpg||img.dataset.src;if(jpg&&img.src!==new URL(jpg,location.href).href){img.removeAttribute("srcset");img.src=jpg}},{once:true})});
 /* onglet commande : bord supérieur aligné au pixel sur le dessin de la vache.
    Hors de setStep : les écouteurs ne sont posés qu'une fois. */
 function alignOrder(){const o=$("#order"),st=$(".cowstage"),dk=$(".desk");if(!o||!st||!dk)return;
@@ -760,7 +792,7 @@ function setStep(s){
      en saveData/2G, la viande n'est donc pas chargée d'office à l'étape 1. */
   if(s>=2)chargeCarte({2:"viande",3:"reste",4:"disparition"}[s]);
   if(!sobre&&s<4)chargeCarte({1:"viande",2:"reste",3:"disparition"}[s]);
-  $$(".steps button").forEach(b=>{const k=+b.dataset.s;b.disabled=k>s;b.toggleAttribute("aria-current",false);if(k===s)b.setAttribute("aria-current","step");b.classList.toggle("done",k<s)});
+  $$(".steps button").forEach(b=>{const k=+b.dataset.s;b.disabled=k!==s;b.toggleAttribute("aria-current",false);if(k===s)b.setAttribute("aria-current","step");b.classList.toggle("done",k<s)});
   labelSteps();
   [[1,".L-cuir"],[2,".L-viande"],[3,".L-reste"]].forEach(([k,sel])=>{const g=$(sel);if(g){if(k===s)g.removeAttribute("aria-hidden");else g.setAttribute("aria-hidden","true")}});
   $("#say").textContent=STEPS[s].say;const all=$("#all");$("#allTxt").textContent=STEPS[s].all;all.hidden=!STEPS[s].all;
@@ -782,7 +814,7 @@ function fly(p){
 function take(p,{quiet=false}={}){
   if(p.taken||p.l!==step)return;const avaitFocus=document.activeElement===p.g;p.taken=true;p.g.classList.add("gone");p.g.setAttribute("tabindex","-1");
   $$('#cow [data-erase]').filter(o=>o.dataset.erase===p.l+'-'+p.n).forEach(o=>o.classList.add('on'));
-  fly(p);total+=p.w;count++;per[p.l]++;
+  try{fly(p)}catch(e){p.g.style.opacity=0}total+=p.w;count++;per[p.l]++;
   $("#c"+p.l).textContent=`${per[p.l]}/${size[p.l]}`;labelSteps();
   const v=Math.min(100,Math.round(total));
   $("#opct").textContent=v;$("#pillPct").textContent=v;$("#obar").style.transform="scaleX("+(v/100)+")";$("#obarwrap").setAttribute("aria-valuenow",v);
@@ -795,7 +827,7 @@ function take(p,{quiet=false}={}){
   olist.prepend(li);
   if(avaitFocus&&per[p.l]<size[p.l]){const nx=pieces.find(q=>q.l===p.l&&!q.taken);if(nx)nx.g.focus({preventScroll:true})}
   if(!quiet)flashDark(at01(FRAMES.flash[0]+clamp(total/100)*(FRAMES.flash[1]-FRAMES.flash[0])));
-  if(per[p.l]===size[p.l])setTimeout(()=>{if(step===p.l){const wasCow=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#cow");setStep(p.l+1);if(p.l===3)complete();else if(wasCow)$("#all").focus({preventScroll:true})}},quiet?350:900)}
+  if(per[p.l]===size[p.l]){const g0=gen;setTimeout(()=>{if(g0!==gen||step!==p.l)return;const wasCow=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#cow");setStep(p.l+1);if(p.l===3)complete();else if(wasCow&&!document.body.classList.contains("unlocked"))$("#all").focus({preventScroll:true})},quiet?350:900)}}
 
 pieces.forEach(p=>{
   p.g.setAttribute("role","button");p.g.setAttribute("aria-label",`${p.n}. ${p.to}`);
@@ -807,35 +839,42 @@ pieces.forEach(p=>{
   p.g.addEventListener("focus",()=>{if(p.l!==step)return;const r=p.g.getBoundingClientRect();showTip(p,{clientX:r.left+r.width/2,clientY:r.top})});
   p.g.addEventListener("blur",hideTip)});
 function showTip(p,e){tip.querySelector("b").textContent=p.n;tip.querySelector("span").textContent=p.to;tip.classList.add("on");placeTip(e)}
-function placeTip(e){const x=Math.max(140,Math.min(innerWidth-140,e.clientX));tip.style.transform=`translate3d(${x}px,${e.clientY}px,0) translate(-50%,calc(-100% - 14px))`}
+function placeTip(e){const x=Math.max(140,Math.min(innerWidth-140,e.clientX)),y=Math.max(96,e.clientY);tip.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,calc(-100% - 14px))`}
 function hideTip(){tip.classList.remove("on")}
 
 const allBtn=$("#all");
-allBtn.addEventListener("click",()=>{if(allBtn.disabled)return;const s=step;
+allBtn.addEventListener("click",()=>{if(allBtn.disabled)return;const s=step,g0=gen;
   const list=pieces.filter(p=>p.l===s&&!p.taken);if(!list.length)return;
   allBtn.disabled=true;
-  list.forEach((p,i)=>setTimeout(()=>take(p,{quiet:i<list.length-1}),reduced?0:i*70));
-  setTimeout(()=>{allBtn.disabled=false;
+  list.forEach((p,i)=>setTimeout(()=>{if(g0===gen)take(p,{quiet:i<list.length-1})},reduced?0:i*70));
+  setTimeout(()=>{if(g0!==gen)return;allBtn.disabled=false;
     if(step===s&&per[s]===size[s]){setStep(s+1);if(s===3)complete()}},
     reduced?400:list.length*70+750)});
 $$(".steps button").forEach(b=>b.addEventListener("click",()=>{if(!b.disabled)document.getElementById("atelier").scrollIntoView({behavior:reduced?"auto":"smooth"})}));
 
-function complete(){order.classList.add("complete");$("#go").focus({preventScroll:true})}
+function complete(){order.classList.add("complete");if(!document.body.classList.contains("unlocked"))$("#go").focus({preventScroll:true})}
 
 /* pastille « ma commande » : visible dans le paradis, au-delà du héros */
-const pill=$("#pill");
-new IntersectionObserver(es=>es.forEach(e=>pill.classList.toggle("off",e.isIntersecting)),{threshold:0}).observe($(".hero"));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pill.classList.add("off")}),{threshold:0}).observe($("#arriere"));
+const pill=$("#pill");let heroVu=true,arriereVu=false;
+function majPill(){pill.classList.toggle("off",heroVu||arriereVu||document.body.classList.contains("unlocked"))}
+if(hasIO){
+new IntersectionObserver(es=>es.forEach(e=>{heroVu=e.isIntersecting;majPill()}),{threshold:0}).observe($(".hero"));
+new IntersectionObserver(es=>es.forEach(e=>{arriereVu=e.isIntersecting;majPill()}),{threshold:0}).observe($("#arriere"));
+}else{heroVu=false;majPill()}
 
 /* ==================================================================
    BASCULE : commande terminée ou refusée
    ================================================================== */
 const veil=$("#veil"),veilTxt=$("#veilTxt");
+let unlocking=false;
 function unlock(refused){
+  if(unlocking||document.body.classList.contains("unlocked"))return;unlocking=true;
   try{sessionStorage.setItem("chuchote-coulisses","1")}catch(e){}
+  try{history.replaceState(null,"","#coulisses")}catch(e){}
+  const nc=$("#navCoul");if(nc)nc.href="#enfer";
   veilTxt.innerHTML=refused?"Vous pouvez refuser.<br><span class=\"r\">Elle, non.</span>":"Voici ce que<br>vous avez commandé.";
-  veil.classList.add("on");if(!sobre)warm(1,FRAMES.n);
-  setTimeout(()=>{document.body.classList.add("unlocked");pill.classList.add("off");resizeFilm();
+  veil.classList.add("on");if(!sobre)warm(1,FRAMES.n);const g0=gen;
+  setTimeout(()=>{unlocking=false;if(g0!==gen)return;document.body.classList.add("unlocked");majPill();resizeFilm();
     document.getElementById("enfer").scrollIntoView({behavior:"auto"});document.getElementById("enfer").focus({preventScroll:true});const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content="#0a0908";draw(1);
     setTimeout(()=>veil.classList.remove("on"),reduced?400:1200)},reduced?300:950)}
 $("#go").addEventListener("click",()=>unlock(false));
@@ -847,13 +886,15 @@ $$("[data-refuse]").forEach(b=>b.addEventListener("click",()=>unlock(true)));
 const enfer=$("#enfer");function hauteurSeq(){enfer.style.height=(FRAMES.n*(innerWidth<=960?13:FRAMES.vh)+100)+"vh"}hauteurSeq();addEventListener("resize",hauteurSeq);
 /* alternative textuelle de la séquence, depuis les mêmes légendes */
 if(!$("#seqAlt").children.length)CAPTIONS.forEach(c=>{const li=document.createElement("li");li.textContent=c.k+" — "+c.t;$("#seqAlt").appendChild(li)});
-const screen=$("#screen"),canvas=$("#film"),ctx=canvas.getContext("2d"),fno=$("#fno"),capK=$("#capK"),capT=$("#capT");
+const screen=$("#screen"),canvas=$("#film"),ctx=canvas.getContext?canvas.getContext("2d"):null,fno=$("#fno"),capK=$("#capK"),capT=$("#capT");
 let cur=0,capCur=-1,dpr=1;
 function resizeFilm(){dpr=Math.min(2,devicePixelRatio||1);canvas.width=screen.clientWidth*dpr;canvas.height=screen.clientHeight*dpr;cur=0;onScroll()}
 function draw(i){
+  if(!ctx)return;
   let im=load(i);
-  if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<FRAMES.n;d++){const a=imgs[i-d],b=imgs[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}if(im&&!im.complete){im.onload=()=>{cur=0;onScroll()};return}}
-  if(!im||!im.naturalWidth){load(i).onload=()=>{cur=0;onScroll()};return}
+  if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<FRAMES.n;d++){const a=imgs[i-d],b=imgs[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}
+    if(!im||!im.complete){const cible=load(i);if(cible&&!cible.complete)cible.onload=()=>{cur=0;onScroll()};if(!im||!im.naturalWidth)return}}
+  if(!im||!im.naturalWidth)return;
   const W=canvas.width,H=canvas.height,s=Math.min(W/im.naturalWidth,H/im.naturalHeight);   // image entière, jamais recadrée
   const w=im.naturalWidth*s,h=im.naturalHeight*s,bg=edge(im);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
   screen.style.backgroundColor=bg}
@@ -898,15 +939,17 @@ function compteur(){countTimer=null;if(!countOn)return;const n=Math.floor((perfo
    pas de double chaîne). */
 function majCompteur(){const on=countVisible&&!document.hidden;
   if(on&&!countOn){countOn=true;if(countTimer===null)compteur()}else if(!on)countOn=false}
-new IntersectionObserver(es=>es.forEach(e=>{countVisible=e.isIntersecting;majCompteur()}),{threshold:0}).observe(big);
+if(hasIO)new IntersectionObserver(es=>es.forEach(e=>{countVisible=e.isIntersecting;majCompteur()}),{threshold:0}).observe(big);else{countVisible=true;majCompteur()}
 document.addEventListener("visibilitychange",majCompteur);
 
 /* ==================================================================
    NOUVELLE COMMANDE : la façade se remet en place
    ================================================================== */
+let resetting=false;
 $("#again").addEventListener("click",()=>{
+  if(resetting)return;resetting=true;gen++;
   veilTxt.innerHTML="La façade<br>se remet en place.";veil.classList.add("on");
-  setTimeout(()=>{
+  setTimeout(()=>{resetting=false;
     pieces.forEach(p=>{p.taken=false;p.g.classList.remove("gone");p.g.style.transform="";p.g.style.opacity=""});
     $$("#cow [data-erase]").forEach(o=>o.classList.remove("on"));  // chair rouge / zones ivoire : la vache neuve repart entière
     total=0;count=0;per[1]=per[2]=per[3]=0;
@@ -914,7 +957,7 @@ $("#again").addEventListener("click",()=>{
     $("#opct").textContent=0;$("#pillPct").textContent=0;$("#obar").style.transform="scaleX(0)";$("#obarwrap").setAttribute("aria-valuenow",0);
     olist.innerHTML="";$("#empty").hidden=false;order.classList.remove("complete");
     try{sessionStorage.removeItem("chuchote-coulisses")}catch(e){}
-    zoomManuel=false;if(typeof setZoom==="function")setZoom(false);setStep(1);document.body.classList.remove("unlocked");cur=0;capCur=-1;lastLight=0;frame._f=undefined;fno.textContent=`001 / ${String(FRAMES.n).padStart(3,"0")}`;capK.textContent="";capT.innerHTML="";clearTimeout(caption._t);capT.parentNode.classList.remove("fade");
+    zoomManuel=false;if(typeof setZoom==="function")setZoom(false);setStep(1);document.body.classList.remove("unlocked");arriereVu=false;majPill();const nc=$("#navCoul");if(nc)nc.href="#coulisses";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}cur=0;capCur=-1;lastLight=0;frame._f=undefined;fno.textContent=`001 / ${String(FRAMES.n).padStart(3,"0")}`;capK.textContent="";capT.innerHTML="";clearTimeout(caption._t);capT.parentNode.classList.remove("fade");
     document.getElementById("atelier").scrollIntoView({behavior:"auto"});document.getElementById("h-atelier").focus({preventScroll:true});const tm2=document.querySelector('meta[name="theme-color"]');if(tm2)tm2.content="#f5f0e6";
     setTimeout(()=>veil.classList.remove("on"),reduced?300:800)},reduced?300:850)});
 
@@ -928,11 +971,17 @@ function setZoom(z){cowbox.classList.toggle("zoomed",z);
   if(z)cowbox.scrollLeft=(cowbox.scrollWidth-cowbox.clientWidth)/2}
 if(zoomBtn)zoomBtn.addEventListener("click",()=>{zoomManuel=true;setZoom(!cowbox.classList.contains("zoomed"))});
 setStep(1);
-if(!sobre)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();chargeCarte("viande")}}),{rootMargin:"600px 0px"}).observe(at);
+if(!sobre&&hasIO)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();chargeCarte("viande")}}),{rootMargin:"600px 0px"}).observe(at);
 /* retour depuis un lot : les coulisses restent ouvertes le temps de la session */
-try{if(sessionStorage.getItem("chuchote-coulisses")==="1"&&location.hash==="#coulisses"){
-  document.body.classList.add("unlocked");pill.classList.add("off");resizeFilm();draw(1);
-  document.getElementById("enfer").scrollIntoView({behavior:"auto"})}}catch(e){}
+try{const cible={"#coulisses":"enfer","#enfer":"enfer","#dossiers":"dossiers"}[location.hash];
+  if(sessionStorage.getItem("chuchote-coulisses")==="1"&&cible){
+    document.body.classList.add("unlocked");majPill();const nc=$("#navCoul");if(nc)nc.href="#enfer";
+    const tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content="#0a0908";
+    resizeFilm();draw(1);
+    document.getElementById(cible).scrollIntoView({behavior:"auto"});
+  }else if(location.hash==="#dossiers"){
+    document.getElementById("coulisses").scrollIntoView({behavior:"auto"});
+  }}catch(e){}
 })();
 </script>
 </body>
