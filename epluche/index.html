@@ -396,7 +396,7 @@ html{scroll-behavior:auto}
 .btn,.btn i,.lnk,.steps button,.lot::before,.lot .open i,.bar i,.tip,.flash,.film .cap2,.ret button,.top nav a,.screen,#cow .hl,#cow .L-reste,#cow .L-reste .ring,#cow .nm,#cow .L-reste .rnm,.cowlayer,.pill,.skip{transition:none}
 }
 </style>
-<noscript><style>.rv{opacity:1;transform:none}.back{display:block!important}.curtain{display:none!important}.pill{display:none}</style></noscript>
+<noscript><style>.rv{opacity:1;transform:none}.back{display:block!important}.curtain{display:none!important}.pill{display:none}#enfer{height:auto!important}.film{display:none}#enfer .sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:clamp(48px,8vw,96px) var(--pad)}#enfer .sr h2{font:600 clamp(32px,4vw,56px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 32px}#seqAlt{padding-left:28px;max-width:72ch}#seqAlt li{padding:8px 0;font:400 15px/1.7 var(--mono);color:var(--osd)}.ret button{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#atelier">Aller à l’atelier</a>
@@ -498,7 +498,7 @@ html{scroll-behavior:auto}
      ================================================================ -->
 <div class="back" id="arriere">
 <section id="enfer" tabindex="-1" aria-label="Ce que vous avez commandé">
-<div class="sr"><h2>La séquence, en texte</h2><ol id="seqAlt"></ol></div>
+<div class="sr"><h2>La séquence, en texte</h2><ol id="seqAlt"><li>Naissance — Elle naît dans un élevage laitier. Née mâle, elle serait partie vers l’âge de deux semaines.</li><li>Identification — Deux boucles, une à chaque oreille, au plus tard 20 jours après sa naissance. Un numéro pour la vie.</li><li>Gestation — Pour produire du lait, une vache doit avoir eu un veau. Neuf mois de gestation.</li><li>Séparation — Le veau est rapidement séparé de sa mère. Elle est de nouveau inséminée dès 50 à 60 jours après le vêlage.</li><li>Réforme — Quand le lait baisse, la filière dit qu’elle est « réformée ». Elle a 5 ans et 11 mois, en moyenne. Elle pouvait vivre 20 ans.</li><li>L’abattoir — En France, un bovin est abattu toutes les 8 secondes environ.</li><li>L’habillage — On retire la peau, puis les viscères. Cuir et tripes : des « éléments fondamentaux pour la rentabilité ».</li><li>La découpe — Environ 250 kg de viande nette pour 670 kg d’animal. Les chutes s’appellent du minerai.</li><li>Le reste — Le cinquième quartier. Dans les études de la filière : sous-produits, rebut, refus.</li><li>0 % — Tout a été valorisé.</li><li>Bilan — Rien n’est perdu.</li><li>Commande suivante — La suivante est déjà née.</li></ol></div>
   <div class="film">
     <div class="screen" id="screen"><canvas id="film" aria-hidden="true"></canvas></div>
     <div class="band">
@@ -597,7 +597,7 @@ html{scroll-behavior:auto}
       <li id="s4">Ministère de l’Agriculture&#8239;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">fiche sur l’élevage de vaches laitières</a>.</li>
       <li id="s5">Réussir&#8239;: <a href="https://www.reussir.fr/lait/longevite-des-vaches-laitieres-laugmenter-mais-jusquou" target="_blank" rel="noopener noreferrer">«&#8239;Longévité des vaches laitières&#8239;: l’augmenter mais jusqu’où&#8239;?&#8239;»</a>.</li>
       <li id="s6">Réussir&#8239;: <a href="https://www.reussir.fr/de-lanimal-au-steak-des-rendements-passes-la-loupe" target="_blank" rel="noopener noreferrer">«&#8239;De l’animal au steak, des rendements passés à la loupe&#8239;»</a>.</li>
-      <li id="s7">FranceAgriMer / Blézat Consulting&#8239;: <a href="https://www.franceagrimer.fr/content/download/24165/document/ETU-VIA-2013-%20Valorisation%20du%205%C3%A8%20quartier%20%28version%20courte%29%20-%20Bl%C3%A9zat.pdf" target="_blank" rel="noopener noreferrer">étude sur la valorisation du cinquième quartier (2013)</a>.</li>
+      <li id="s7">FranceAgriMer / Blézat Consulting&#8239;: <a href="https://www.franceagrimer.fr/sites/default/files/rdd/documents/ETU-VIA-2013-%20Valorisation%20du%205%C3%A8%20quartier%20%28version%20longue%29%20-%20Bl%C3%A9zat_2.pdf" target="_blank" rel="noopener noreferrer">étude sur la valorisation du cinquième quartier (2013)</a>.</li>
       <li id="s8">Réussir&#8239;: <a href="https://www.reussir.fr/bovins-viande/le-cinquieme-quartier-une-source-importante-de-valorisation" target="_blank" rel="noopener noreferrer">«&#8239;Le cinquième quartier, une source importante de valorisation&#8239;»</a>.</li>
       <li id="s9">Assemblée nationale, question écrite n°&#8239;29320 (XIVe législature)&#8239;: <a href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE29320.pdf" target="_blank" rel="noopener noreferrer">sur le minerai de viande</a>.</li>
       <li id="s10">Office québécois de la langue française&#8239;: <a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17028891/cinquieme-quartier" target="_blank" rel="noopener noreferrer">définition de «&#8239;cinquième quartier&#8239;»</a>.</li>
@@ -736,8 +736,7 @@ function flashLight(txt){
    L'ATELIER
    ================================================================== */
 const at=$("#atelier"),cow=$("#cow"),tip=$("#tip"),olist=$("#olist"),order=$("#order");
-const pieces=$$("#cow .pc").map(g=>({g,l:+g.dataset.l,n:g.dataset.n,to:g.dataset.to,w:+g.dataset.w,owner:g.dataset.n}));
-const owned=$$("#cow [data-owner]");
+const pieces=$$("#cow .pc").map(g=>({g,l:+g.dataset.l,n:g.dataset.n,to:g.dataset.to,w:+g.dataset.w}));
 let step=1,total=0,count=0;
 const per={1:0,2:0,3:0},size={1:0,2:0,3:0};
 pieces.forEach(p=>size[p.l]++);
@@ -747,21 +746,27 @@ function labelSteps(){$$(".steps button").forEach(b=>{const k=+b.dataset.s;
   b.setAttribute("aria-label",`Étape ${k} sur 3 : ${STEPNOM[k]}, ${per[k]} pièce${per[k]>1?"s":""} sur ${size[k]}`)})}
 function chargeCarte(nom){$$("#atelier .cowlayer."+nom).forEach(img=>{if(img.dataset.src){const src=img.parentNode.querySelector("source");if(src&&src.dataset.srcset){src.srcset=src.dataset.srcset;delete src.dataset.srcset}img.srcset=img.dataset.srcset;img.src=img.dataset.src;delete img.dataset.src;if(img.decode)img.decode().catch(()=>{})}})}
 $$("#atelier .cowphoto,#atelier .cowlayer").forEach(img=>img.addEventListener("error",()=>{const src=img.parentNode.querySelector("source");if(src&&src.type==="image/webp"){src.remove();if(img.dataset.src)img.src=img.dataset.src;else if(img.src.endsWith(".webp"))img.src=img.src.replace(/\.webp$/,".jpg")}},{once:true}));
+/* onglet commande : bord supérieur aligné au pixel sur le dessin de la vache.
+   Hors de setStep : les écouteurs ne sont posés qu'une fois. */
+function alignOrder(){const o=$("#order"),st=$(".cowstage"),dk=$(".desk");if(!o||!st||!dk)return;
+  if(innerWidth<=1060){o.style.marginTop="0px";return}
+  o.style.marginTop=Math.max(0,Math.round(st.getBoundingClientRect().top-dk.getBoundingClientRect().top))+"px"}
+addEventListener("resize",alignOrder);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignOrder);
 function setStep(s){
   step=s;at.dataset.step=s;
-  chargeCarte({1:"viande",2:"reste",3:"disparition"}[s]||"disparition");
+  /* la carte de l'étape atteinte se charge toujours (elle est nécessaire) ;
+     celle de l'étape suivante n'est préchargée qu'hors économie de données :
+     en saveData/2G, la viande n'est donc pas chargée d'office à l'étape 1. */
+  if(s>=2)chargeCarte({2:"viande",3:"reste",4:"disparition"}[s]);
+  if(!sobre&&s<4)chargeCarte({1:"viande",2:"reste",3:"disparition"}[s]);
   $$(".steps button").forEach(b=>{const k=+b.dataset.s;b.disabled=k>s;b.toggleAttribute("aria-current",false);if(k===s)b.setAttribute("aria-current","step");b.classList.toggle("done",k<s)});
   labelSteps();
   [[1,".L-cuir"],[2,".L-viande"],[3,".L-reste"]].forEach(([k,sel])=>{const g=$(sel);if(g){if(k===s)g.removeAttribute("aria-hidden");else g.setAttribute("aria-hidden","true")}});
   $("#say").textContent=STEPS[s].say;const all=$("#all");$("#allTxt").textContent=STEPS[s].all;all.hidden=!STEPS[s].all;
   $("#hint").textContent=s===4?"Il ne reste que le contour.":s===3?"Touchez un repère pour l’ajouter à votre commande, ou utilisez tout d’un coup.":"Touchez une pièce pour l’ajouter à votre commande, ou utilisez tout d’un coup.";
   if(!zoomManuel&&innerWidth<=960&&(s===2||s===3)&&typeof setZoom==="function")setZoom(true);
-  /* onglet commande : bord supérieur aligné au pixel sur le dessin de la vache */
-function alignOrder(){const o=$("#order"),st=$(".cowstage"),dk=$(".desk");if(!o||!st||!dk)return;
-  if(innerWidth<=1060){o.style.marginTop="0px";return}
-  o.style.marginTop=Math.max(0,Math.round(st.getBoundingClientRect().top-dk.getBoundingClientRect().top))+"px"}
-alignOrder();addEventListener("resize",alignOrder);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignOrder);
+  alignOrder();
 
 pieces.forEach(p=>{p.g.setAttribute("tabindex",p.l===s&&!p.taken?"0":"-1")})}
 
@@ -776,7 +781,6 @@ function fly(p){
 
 function take(p,{quiet=false}={}){
   if(p.taken||p.l!==step)return;const avaitFocus=document.activeElement===p.g;p.taken=true;p.g.classList.add("gone");p.g.setAttribute("tabindex","-1");
-  if(p.l===3)owned.filter(o=>o.dataset.owner===p.n).forEach(o=>{o.style.transition="opacity .7s";o.style.opacity=0});
   $$('#cow [data-erase]').filter(o=>o.dataset.erase===p.l+'-'+p.n).forEach(o=>o.classList.add('on'));
   fly(p);total+=p.w;count++;per[p.l]++;
   $("#c"+p.l).textContent=`${per[p.l]}/${size[p.l]}`;labelSteps();
@@ -842,7 +846,7 @@ $$("[data-refuse]").forEach(b=>b.addEventListener("click",()=>unlock(true)));
    ================================================================== */
 const enfer=$("#enfer");function hauteurSeq(){enfer.style.height=(FRAMES.n*(innerWidth<=960?13:FRAMES.vh)+100)+"vh"}hauteurSeq();addEventListener("resize",hauteurSeq);
 /* alternative textuelle de la séquence, depuis les mêmes légendes */
-CAPTIONS.forEach(c=>{const li=document.createElement("li");li.textContent=c.k+" — "+c.t;$("#seqAlt").appendChild(li)});
+if(!$("#seqAlt").children.length)CAPTIONS.forEach(c=>{const li=document.createElement("li");li.textContent=c.k+" — "+c.t;$("#seqAlt").appendChild(li)});
 const screen=$("#screen"),canvas=$("#film"),ctx=canvas.getContext("2d"),fno=$("#fno"),capK=$("#capK"),capT=$("#capT");
 let cur=0,capCur=-1,dpr=1;
 function resizeFilm(){dpr=Math.min(2,devicePixelRatio||1);canvas.width=screen.clientWidth*dpr;canvas.height=screen.clientHeight*dpr;cur=0;onScroll()}
@@ -883,14 +887,19 @@ resizeFilm();
    COMPTEUR
    ================================================================== */
 const RATE=(3007000+989000)/(365*86400);
-const big=$("#big"),ticks=$("#ticks"),t0=performance.now(),fmt=new Intl.NumberFormat("fr-FR");let shown=-1,countOn=false;
-function compteur(){if(!countOn)return;const n=Math.floor((performance.now()-t0)/1000*RATE);
+const big=$("#big"),ticks=$("#ticks"),t0=performance.now(),fmt=new Intl.NumberFormat("fr-FR");let shown=-1,countOn=false,countVisible=false,countTimer=null;
+function compteur(){countTimer=null;if(!countOn)return;const n=Math.floor((performance.now()-t0)/1000*RATE);
   if(n!==shown){big.textContent=fmt.format(n);
     if(n>shown&&shown>=0&&!reduced){for(let i=0;i<Math.min(n-shown,40);i++){if(ticks.childElementCount>=240)ticks.firstElementChild.remove();ticks.appendChild(document.createElement("i"))}}
     shown=n}
-  setTimeout(compteur,1000)}
-new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&!document.hidden;if(on&&!countOn){countOn=true;compteur()}else if(!on)countOn=false}),{threshold:0}).observe(big);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)countOn=false});
+  countTimer=setTimeout(compteur,1000)}
+/* tourne seulement si le compteur est à l'écran et l'onglet visible ;
+   repart au retour d'onglet (le minuteur en attente, s'il existe, suffit :
+   pas de double chaîne). */
+function majCompteur(){const on=countVisible&&!document.hidden;
+  if(on&&!countOn){countOn=true;if(countTimer===null)compteur()}else if(!on)countOn=false}
+new IntersectionObserver(es=>es.forEach(e=>{countVisible=e.isIntersecting;majCompteur()}),{threshold:0}).observe(big);
+document.addEventListener("visibilitychange",majCompteur);
 
 /* ==================================================================
    NOUVELLE COMMANDE : la façade se remet en place
@@ -899,13 +908,13 @@ $("#again").addEventListener("click",()=>{
   veilTxt.innerHTML="La façade<br>se remet en place.";veil.classList.add("on");
   setTimeout(()=>{
     pieces.forEach(p=>{p.taken=false;p.g.classList.remove("gone");p.g.style.transform="";p.g.style.opacity=""});
-    owned.forEach(o=>o.style.opacity="");
+    $$("#cow [data-erase]").forEach(o=>o.classList.remove("on"));  // chair rouge / zones ivoire : la vache neuve repart entière
     total=0;count=0;per[1]=per[2]=per[3]=0;
     [1,2,3].forEach(k=>$("#c"+k).textContent=`0/${size[k]}`);
     $("#opct").textContent=0;$("#pillPct").textContent=0;$("#obar").style.transform="scaleX(0)";$("#obarwrap").setAttribute("aria-valuenow",0);
     olist.innerHTML="";$("#empty").hidden=false;order.classList.remove("complete");
     try{sessionStorage.removeItem("chuchote-coulisses")}catch(e){}
-    zoomManuel=false;if(typeof setZoom==="function")setZoom(false);setStep(1);document.body.classList.remove("unlocked");cur=0;capCur=-1;
+    zoomManuel=false;if(typeof setZoom==="function")setZoom(false);setStep(1);document.body.classList.remove("unlocked");cur=0;capCur=-1;lastLight=0;frame._f=undefined;fno.textContent=`001 / ${String(FRAMES.n).padStart(3,"0")}`;capK.textContent="";capT.innerHTML="";clearTimeout(caption._t);capT.parentNode.classList.remove("fade");
     document.getElementById("atelier").scrollIntoView({behavior:"auto"});document.getElementById("h-atelier").focus({preventScroll:true});const tm2=document.querySelector('meta[name="theme-color"]');if(tm2)tm2.content="#f5f0e6";
     setTimeout(()=>veil.classList.remove("on"),reduced?300:800)},reduced?300:850)});
 
