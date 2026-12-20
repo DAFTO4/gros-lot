@@ -432,6 +432,13 @@ body:not(.unlocked) .back{display:block!important}
 .charte{background:#fff;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .ticks i,.olist li{animation:none}
 .foot a::after,.lot li a::after{content:" \2014 " attr(href);font-size:10px;color:var(--ink2);word-break:break-all}
+.foot .cred a::after{content:" \2014 https://dafto4.github.io/gros-lot/index-ancienne.html"}
+.lot .open{display:inline-block}
+.lot .open::after{display:block;font-size:10px;color:var(--ink2);word-break:break-all;text-transform:none;letter-spacing:0;margin-top:6px}
+.lots .lot:nth-child(1) .open::after{content:"dafto4.github.io/gros-lot/lot.html?id=01"}
+.lots .lot:nth-child(2) .open::after{content:"dafto4.github.io/gros-lot/lot.html?id=02"}
+.lots .lot:nth-child(3) .open::after{content:"dafto4.github.io/gros-lot/lot.html?id=03"}
+.lots .lot:nth-child(4) .open::after{content:"dafto4.github.io/gros-lot/lot.html?id=04"}
 }
 @media(forced-colors:active){
 .btn,.ret button{border:1px solid ButtonText}
@@ -446,7 +453,7 @@ html{scroll-behavior:auto}
 .btn,.btn i,.lnk,.steps button,.lot::before,.lot .open i,.lot li a,.foot a,.ref,.bar i,.tip,.flash,.film .cap2,.ret button,.top nav a,.screen,#cow .hl,#cow .zone,#cow .L-reste,#cow .L-reste .ring,#cow .L-reste .dot,#cow .nm,#cow .L-reste .rnm,#cow .erase,#cow .silhouette,.cowlayer,.pill,.skip,.zoom{transition:none}
 }
 </style>
-<noscript><style>.rv{opacity:1;transform:none}.back{display:block!important}.curtain{display:none!important}.pill{display:none}#enfer{height:auto!important}.film{display:none}#enfer .sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:clamp(48px,8vw,96px) var(--pad)}#enfer .sr h2{font:600 clamp(32px,4vw,56px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 32px}#seqAlt{padding-left:28px;max-width:72ch}#seqAlt li{padding:8px 0;font:400 15px/1.7 var(--mono);color:var(--osd)}.ret button{display:none}#all,[data-refuse],.steps,.say,.zoom,.hint,.order,.refuse{display:none!important}</style></noscript>
+<noscript><style>.rv{opacity:1;transform:none}.back{display:block!important}.curtain{display:none!important}.pill{display:none}#enfer{height:auto!important}.film{display:none}#enfer .sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:clamp(48px,8vw,96px) var(--pad)}#enfer .sr h2{font:600 clamp(32px,4vw,56px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 32px}#seqAlt{padding-left:28px;max-width:72ch}#seqAlt li{padding:8px 0;font:400 15px/1.7 var(--mono);color:var(--osd)}.ret button{display:none}#all,[data-refuse],.steps,.say,.zoom,.hint,.order,.refuse,#cow,.count .big,.count .lbl,.ticks{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#atelier">Aller à l’atelier</a>
@@ -459,7 +466,7 @@ html{scroll-behavior:auto}
     <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1.5c2.5 0 4 1.6 4 3.6v1.2c3.4.9 5.5 3.2 5.5 6.9v11.6c0 2.6-2 4.7-4.6 4.7H6.1c-2.6 0-4.6-2.1-4.6-4.7V13.2c0-3.7 2.1-6 5.5-6.9V5.1c0-2 1.5-3.6 4-3.6Z" fill="none" stroke="#7d6234" stroke-width="1"/><circle cx="11" cy="5" r="1.6" fill="none" stroke="#7d6234" stroke-width="1"/><path d="M6 17.5h10M6 20.5h10M6 23.5h6" stroke="#7d6234" stroke-width=".8"/></svg>
     <b>Chuchote<sup>™</sup></b>
   </a>
-  <nav aria-label="Navigation"><a href="#engagements">Nos engagements</a><a href="#atelier">L’atelier</a><a id="navCoul" href="#coulisses">Les coulisses</a></nav>
+  <nav aria-label="Navigation"><a href="#engagements">Nos engagements</a><a href="#atelier">L’atelier</a><a id="navCoul" href="#enfer">Les coulisses</a></nav>
 </div></header>
 <a class="pill off" id="pill" href="#atelier">Ma commande <b><span id="pillPct">0</span>&#8239;%</b></a>
 
@@ -809,12 +816,13 @@ function alignOrder(){const o=$("#order"),st=$(".cowstage"),dk=$(".desk");if(!o|
 let alT=false;addEventListener("resize",()=>{if(alT)return;alT=true;requestAnimationFrame(()=>{alT=false;alignOrder()})});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignOrder);
 function setStep(s){
-  step=s;at.dataset.step=s;
+  step=s;at.dataset.step=s;const nc0=$("#navCoul");if(nc0&&!document.body.classList.contains("unlocked"))nc0.href="#coulisses";
   /* la carte de l'étape atteinte se charge toujours (elle est nécessaire) ;
      celle de l'étape suivante n'est préchargée qu'hors économie de données :
-     en saveData/2G, la viande n'est donc pas chargée d'office à l'étape 1. */
+     à l'étape 1, la viande attend l'approche de l'atelier (observateur en bas
+     de page) : l'arrivée par QR ne la charge pas d'office. */
   if(s>=2)chargeCarte({2:"viande",3:"reste",4:"disparition"}[s]);
-  if(!sobre&&s<4)chargeCarte({1:"viande",2:"reste",3:"disparition"}[s]);
+  if(!sobre&&s<4&&(s>=2||!hasIO))chargeCarte({1:"viande",2:"reste",3:"disparition"}[s]);
   $$(".steps button").forEach(b=>{const k=+b.dataset.s;b.disabled=k!==s;b.toggleAttribute("aria-current",false);if(k===s)b.setAttribute("aria-current","step");b.classList.toggle("done",k<s)});
   labelSteps();
   [[1,".L-cuir"],[2,".L-viande"],[3,".L-reste"]].forEach(([k,sel])=>{const g=$(sel);if(g){if(k===s)g.removeAttribute("aria-hidden");else g.setAttribute("aria-hidden","true")}});
@@ -851,7 +859,7 @@ function take(p,{quiet=false}={}){
   if(avaitFocus&&per[p.l]<size[p.l]){const i0=pieces.indexOf(p),nx=pieces.slice(i0+1).find(q=>q.l===p.l&&!q.taken)||pieces.find(q=>q.l===p.l&&!q.taken);if(nx)foc(nx.g)}
   if(!(avaitFocus&&per[p.l]===size[p.l]))p.g.setAttribute("aria-hidden","true");
   if(!quiet)flashDark(at01(FRAMES.flash[0]+clamp(total/100)*(FRAMES.flash[1]-FRAMES.flash[0])));
-  if(per[p.l]===size[p.l]){const g0=gen;setTimeout(()=>{if(g0!==gen||step!==p.l)return;const wasCow=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#cow");setStep(p.l+1);if(p.l===3)complete();else if(wasCow&&!document.body.classList.contains("unlocked"))foc($("#all"))},quiet?350:900)}}
+  if(per[p.l]===size[p.l]){const g0=gen;setTimeout(()=>{if(g0!==gen||step!==p.l)return;const wasCow=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#cow");setStep(p.l+1);if(p.l===3)complete();else if(wasCow&&!document.body.classList.contains("unlocked"))foc($("#all"))},quiet||reduced?350:900)}}
 
 pieces.forEach(p=>{
   p.g.setAttribute("role","button");p.g.setAttribute("aria-label",`${p.n}. ${p.to}`);
