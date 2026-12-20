@@ -197,6 +197,7 @@
       .sub,.col h2,.src small,.doc,.doc a{color:#5b564c}
       .src{color:#1c1a16}
       a.src::after{content:attr(href);display:block;font-family:var(--mono);font-size:10px;color:#5b564c;word-break:break-all;margin-top:6px}
+      .doc a::after{content:" (" attr(href) ")";word-break:break-all}
     }
   </style>
 </head>
@@ -230,7 +231,7 @@
         <div class="col"><h2>Ce qui se passe</h2><div id="real"></div></div>
         <div class="col"><h2>Ce qu'on en fait</h2><div id="prod"></div></div>
       </div>
-      <p class="doc">Documentation : liens externes, aucun contenu copié ni hébergé ici. Les descriptions viennent des organisations citées et n'ont pas été vérifiées de façon indépendante. Consulté le 16/12/2026. Référence formelle : Christien Meindertsma, <a href="https://christienmeindertsma.com/PIG-05049" rel="noopener" target="_blank">PIG 05049<span class="sr"> (nouvel onglet)</span></a> (2007).</p>
+      <p class="doc">Documentation : liens externes, aucun contenu copié ni hébergé ici. Les descriptions viennent des organisations citées et n'ont pas été vérifiées de façon indépendante. Consulté le 16/12/2026. Référence formelle : Christien Meindertsma, <a href="https://christienmeindertsma.com/PIG-05049" rel="noopener noreferrer" target="_blank">PIG 05049<span class="sr"> (nouvel onglet)</span></a> (2007).</p>
     </div>
     <!-- Sans JavaScript : pas de gate mort ni de dossier masqué, les quatre lots en clair. -->
     <noscript><style>.gate{display:none}#dos{display:none!important}header{display:none}</style>
@@ -270,7 +271,7 @@
           <div class="col"><h2>Ce qu'on en fait</h2><a class="src" href="https://www.peigne-en-corne.com/" target="_blank" rel="noopener noreferrer"><b>Peigne en corne de bœuf, double denture</b><small>peigne-en-corne.com</small><span class="sr"> (nouvel onglet)</span></a><a class="src" href="https://www.drogueriemetz.fr/product/peigne-en-corne-veritable/" target="_blank" rel="noopener noreferrer"><b>Peigne en corne véritable, fait main (Ariège)</b><small>Droguerie Metz</small><span class="sr"> (nouvel onglet)</span></a><a class="src" href="https://lamaisondecommerce.com/collections/coutellerie" target="_blank" rel="noopener noreferrer"><b>Couteau de berger, manche en corne de bœuf</b><small>La Maison de Commerce</small><span class="sr"> (nouvel onglet)</span></a></div>
         </div>
       </section>
-      <p class="doc">Documentation : liens externes, aucun contenu copié ni hébergé ici. Les descriptions viennent des organisations citées et n'ont pas été vérifiées de façon indépendante. Consulté le 16/12/2026. Référence formelle : Christien Meindertsma, <a href="https://christienmeindertsma.com/PIG-05049" rel="noopener" target="_blank">PIG 05049<span class="sr"> (nouvel onglet)</span></a> (2007).</p>
+      <p class="doc">Documentation : liens externes, aucun contenu copié ni hébergé ici. Les descriptions viennent des organisations citées et n'ont pas été vérifiées de façon indépendante. Consulté le 16/12/2026. Référence formelle : Christien Meindertsma, <a href="https://christienmeindertsma.com/PIG-05049" rel="noopener noreferrer" target="_blank">PIG 05049<span class="sr"> (nouvel onglet)</span></a> (2007).</p>
     </noscript>
   </main>
 
@@ -308,7 +309,7 @@
         const b=document.createElement("b");b.textContent=x.t;a.appendChild(b);
         const sm=document.createElement("small");sm.textContent=[x.o,x.y,x.n].filter(Boolean).join(" · ");a.appendChild(sm);const sr=document.createElement("span");sr.className="sr";sr.textContent=" (nouvel onglet)";a.appendChild(sr);return a};
 
-      const paramId = (() => { try { return new URLSearchParams(window.location.search).get("id"); } catch (e) { const m = /[?&]id=([^&]*)/.exec(window.location.search); return m ? decodeURIComponent(m[1]) : null; } })();
+      const paramId = (() => { try { return new URLSearchParams(window.location.search).get("id"); } catch (e) { const m = /[?&]id=([^&]*)/.exec(window.location.search); if(!m)return null;try{return decodeURIComponent(m[1])}catch(e){return m[1]} } })();
       const id = lots[paramId] ? paramId : "01";
       if (paramId !== id) { try { history.replaceState(null, "", "lot.html?id=" + id); } catch (e) {} }
       const current = lots[id];
